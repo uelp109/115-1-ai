@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彰化環縣大富翁：美食與景點巡禮（實體實景攝影版）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fbf5ea;
+            background-image: radial-gradient(#e4d2b4 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: #2c1e16;
+            overflow-x: hidden;
+        }
+
+        /* 確保所有實體照片皆以高畫質平滑渲染，絕不出現像素化方塊 */
+        img.real-photo {
+            image-rendering: auto;
+            object-fit: cover;
+        }
+
+        .tw-header-gradient {
+            background: linear-gradient(135deg, #991b1b 0%, #c2410c 50%, #b45309 100%);
+        }
+
+        .gold-badge-gradient {
+            background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
+        }
+
+        .board-wrapper {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            grid-template-rows: repeat(7, minmax(0, 1fr));
+            gap: 4px;
+            aspect-ratio: 1 / 1;
+            max-width: 840px;
+            width: 100%;
+            margin: 0 auto;
+            background: #e5d1b0;
+            padding: 6px;
+            border-radius: 20px;
+            border: 4px solid #78350f;
+            box-shadow: 0 22px 40px -10px rgba(120, 53, 15, 0.32);
+        }
+
+        @media (min-width: 640px) {
+            .board-wrapper {
+                gap: 6px;
+                padding: 10px;
+                border-radius: 24px;
+            }
+        }
+
+        .board-tile {
+            background: #fffdf9;
+            border-radius: 10px;
+            border: 1.5px solid #d6c3a5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .board-tile:hover {
+            transform: scale(1.045);
+            z-index: 25;
+            box-shadow: 0 10px 22px rgba(146, 64, 14, 0.28);
+            border-color: #d97706;
+        }
+
+        .board-tile.active-landed {
+            box-shadow: 0 0 0 3px #f59e0b, 0 12px 24px rgba(245, 158, 11, 0.45);
+            z-index: 15;
+        }
+
+        .board-center {
+            grid-column: 2 / 7;
+            grid-row: 2 / 7;
+            background: linear-gradient(160deg, #fffdf8 0%, #fef3c7 100%);
+            border-radius: 16px;
+            border: 2px solid #f59e0b;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .board-center {
+                padding: 18px;
+                border-radius: 20px;
+            }
+        }
+
+        @keyframes diceRoll {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.18); }
+            50% { transform: rotate(180deg) scale(0.95); }
+            75% { transform: rotate(270deg) scale(1.15); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        .dice-rolling {
+            animation: diceRoll 0.42s ease-in-out infinite;
+        }
+
+        @keyframes popScale {
+            0% { transform: scale(0.88); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popScale 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes tokenHop {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px) scale(1.18); }
+        }
+        .token-hop {
+            animation: tokenHop 0.24s ease;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5ebd6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 頂部導覽列 -->
+    <header class="tw-header-gradient text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl gold-badge-gradient text-red-900 flex items-center justify-center font-black text-xl shadow-md border border-amber-200">
+                    彰
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-xl font-black tracking-wide flex items-center gap-2">
+                        彰化環縣大富翁
+                        <span class="text-[10px] sm:text-xs bg-black/30 px-2.5 py-0.5 rounded-full font-bold text-amber-200 border border-amber-400/30">美食與景點巡禮</span>
+                    </h1>
+                    <p class="text-[11px] text-amber-100/90 hidden md:block">高清實體攝影實景 • 照片圖說介紹 • 大圖點擊展開 • Google 地圖實景直連</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- 音效開關按鈕 -->
+                <button id="btn-toggle-sound" onclick="toggleSound()" title="開啟或關閉遊戲音效"
+                        class="bg-white/15 hover:bg-white/25 text-white px-2.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1">
+                    <span id="sound-icon">🔊</span>
+                    <span class="hidden sm:inline" id="sound-label">音效開</span>
+                </button>
+
+                <!-- 隨時開啟彰化觀光導覽手冊 -->
+                <button onclick="openGuidebookModal()" class="bg-amber-100 hover:bg-white text-amber-950 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black shadow flex items-center gap-1.5 transition">
+                    <span>📖</span>
+                    <span>彰化導覽手冊</span>
+                    <span class="bg-red-600 text-white text-[10px] px-1.5 py-0.2 rounded-full">24</span>
+                </button>
+
+                <!-- 遊戲中顯示回合與返回設定 -->
+                <div id="header-game-controls" class="hidden flex items-center gap-1.5 sm:gap-2">
+                    <span id="header-round-badge" class="bg-black/30 px-2.5 py-1.5 rounded-xl text-xs font-bold text-amber-200">
+                        第 1 / 15 回合
+                    </span>
+                    <button onclick="confirmReturnLobby()" class="bg-white/20 hover:bg-white/30 px-2.5 py-1.5 rounded-xl text-xs font-bold transition">
+                        返回大廳
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 全域提示氣泡 (取代 alert) -->
+    <div id="toast-container" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-md"></div>
+
+    <!-- ==================== 畫面 0: 大廳、遊戲介紹切換頁籤與模式設定 ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 flex flex-col justify-center">
+
+        <section id="screen-setup" class="animate-pop max-w-5xl mx-auto w-full">
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-amber-300 mb-6 relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="inline-flex items-center gap-2 bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-black">
+                            <span>🚂 彰化旅遊文化大富翁</span>
+                            <span>•</span>
+                            <span>單人智能 AI 對戰 & 2~4 人同樂</span>
+                        </div>
+
+                        <!-- 頁籤切換鈕 -->
+                        <div class="inline-flex bg-amber-100/80 p-1 rounded-2xl border border-amber-300">
+                            <button id="tab-btn-lobby" onclick="switchLobbyTab('lobby')"
+                                    class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-red-700 text-white shadow-sm transition">
+                                🎮 遊戲大廳設定
+                            </button>
+                            <button id="tab-btn-guide" onclick="switchLobbyTab('guide')"
+                                    class="px-3.5 py-1.5 rounded-xl text-xs font-black text-amber-950 hover:bg-amber-200/70 transition">
+                                📜 遊戲介紹與玩法指南
+                            </button>
+                        </div>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-4xl font-black text-amber-950 mb-2.5 leading-tight">
+                        從八卦山大佛到王功夕陽，<br>
+                        <span class="text-red-700">吃遍彰化美食、打造你的觀光王國！</span>
+                    </h2>
+                    <p class="text-gray-600 text-xs sm:text-sm leading-relaxed max-w-3xl">
+                        一擲骰子環遊彰化 24 個特色站點！收購阿璋肉圓、北門口肉圓、彰化扇形車庫、鹿港老街、玻璃媽祖廟、田尾公路花園、大村雙心池塘與花壇虎山巖金針花等真實名店與景點。每個地點皆配備<strong>高解析度實體實景攝影照片（含專屬圖說介紹與點擊放大檢視）</strong>、<strong>地方故事簡介</strong>與 <strong>Google 地圖實景連結</strong>！
+                    </p>
+
+                    <!-- 頁籤內容 B：完整遊戲介紹與玩法指南 -->
+                    <div id="lobby-tab-guide" class="hidden mt-6 pt-5 border-t-2 border-amber-100 animate-pop">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                            <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200">
+                                <div class="font-black text-amber-950 text-sm mb-1.5">🎯 遊戲背景與連鎖策略</div>
+                                <p class="text-gray-700 leading-relaxed">
+                                    玩家化身彰化觀光投資家，從「彰化火車站」出發，沿途品嚐小吃、投資景點並升級為「排隊名店」與「觀光旗艦店」。集滿同色系區域全部地標可觸發<strong>「區域連鎖壟斷（過路費 ×2 倍）」</strong>！
+                                </p>
+                            </div>
+                            <div class="bg-red-50/70 p-4 rounded-2xl border border-red-200">
+                                <div class="font-black text-red-950 text-sm mb-1.5">🎲 四大特殊角落與事件</div>
+                                <ul class="text-gray-700 space-y-1 leading-relaxed">
+                                    <li>• <strong>彰化火車站（起點）：</strong>經過或停留領取 $2,000 觀光補助金。</li>
+                                    <li>• <strong>八卦山大佛（休息站）：</strong>安全賞景區，打卡獲 $500 回饋。</li>
+                                    <li>• <strong>鹿港天后宮（祈福點）：</strong>媽祖庇佑賜福 $1,000 發財金。</li>
+                                    <li>• <strong>鹿港週日交管：</strong>付 $500 搭接駁車或休息一回合。</li>
+                                </ul>
+                            </div>
+                            <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-200">
+                                <div class="font-black text-emerald-950 text-sm mb-1.5">📸 實體攝影圖鑑與 Google 地圖</div>
+                                <p class="text-gray-700 leading-relaxed">
+                                    遊戲中<strong>隨時點擊棋盤任一格</strong>或右上角<strong>「📖 彰化導覽手冊」</strong>，即可瀏覽各地點真實拍攝的高清實景照片與圖說介紹（點擊圖片可展開 1280px 超大原圖），並一鍵開啟 Google 地圖實景！
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 頁籤內容 A：設定卡片區 -->
+            <div id="lobby-tab-settings" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 左側：模式、人數與賽制設定 -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-lg border border-amber-200 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-black text-amber-950 mb-4 flex items-center gap-2">
+                            <span>⚙️</span> 賽制與模式設定
+                        </h3>
+
+                        <!-- 遊玩模式 -->
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">1. 選擇遊玩模式</label>
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <button id="setup-mode-single" onclick="setGameMode('single')" class="p-3.5 rounded-2xl border-2 border-red-600 bg-red-50/70 text-left transition">
+                                <div class="text-2xl mb-1">🤖</div>
+                                <div class="font-black text-red-950 text-sm">單人 AI 挑戰</div>
+                                <div class="text-[11px] text-gray-600 mt-0.5">對戰在地個性 AI（阿發、阿輝、小文）</div>
+                            </button>
+                            <button id="setup-mode-multi" onclick="setGameMode('multi')" class="p-3.5 rounded-2xl border-2 border-gray-200 hover:border-amber-400 text-left transition">
+                                <div class="text-2xl mb-1">👨‍👩‍👧‍👦</div>
+                                <div class="font-black text-gray-800 text-sm">多人同樂模式</div>
+                                <div class="text-[11px] text-gray-500 mt-0.5">2~4 位玩家同裝置輪流擲骰</div>
+                            </button>
+                        </div>
+
+                        <!-- 總人數 -->
+                        <div class="flex items-center justify-between bg-amber-50 p-3.5 rounded-2xl border border-amber-200 mb-5">
+                            <div>
+                                <div class="text-xs font-black text-amber-950" id="count-label-title">總參賽人數（含你與 AI）</div>
+                                <div class="text-[11px] text-amber-800">支援 2 至 4 位旅客同場競技</div>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button onclick="changeTotalPlayers(-1)" class="w-8 h-8 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 font-black text-amber-950 shadow-sm">-</button>
+                                <span id="setup-player-count" class="font-black text-lg text-red-700 w-5 text-center">3</span>
+                                <button onclick="changeTotalPlayers(1)" class="w-8 h-8 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 font-black text-amber-950 shadow-sm">+</button>
+                            </div>
+                        </div>
+
+                        <!-- 勝利結算條件 -->
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">2. 勝利結算模式</label>
+                        <div class="grid grid-cols-2 gap-2.5 mb-4">
+                            <button id="win-cond-rounds15" onclick="setWinCondition('rounds15')" class="p-2.5 rounded-xl border-2 border-red-600 bg-red-50/70 text-xs font-black text-red-950 transition text-left">
+                                ⏱️ 15 回合觀光積分賽<br>
+                                <span class="text-[10px] font-normal text-gray-600">回合結束時總資產最高勝</span>
+                            </button>
+                            <button id="win-cond-bankrupt" onclick="setWinCondition('bankrupt')" class="p-2.5 rounded-xl border-2 border-gray-200 hover:border-amber-400 text-xs font-bold text-gray-700 transition text-left">
+                                👑 經典破產淘汰制<br>
+                                <span class="text-[10px] font-normal text-gray-500">淘汰所有對手成為唯一大亨</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900">
+                        💡 <strong>連鎖加成規則：</strong>集滿同一區域色系的所有美食與景點，該區所有地標的觀光門票收益直接 <strong>×2 倍</strong>！
+                    </div>
+                </div>
+
+                <!-- 右側：旅客角色與專屬棋子設定 -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-lg border border-amber-200 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-black text-amber-950 mb-4 flex items-center gap-2">
+                            <span>🧳</span> 旅客登記與專屬彰化棋子
+                        </h3>
+                        <div id="setup-players-list" class="space-y-3 mb-6">
+                            <!-- 動態產生玩家設定列 -->
+                        </div>
+                    </div>
+
+                    <button onclick="startGame()" class="w-full py-4 rounded-2xl tw-header-gradient text-white font-black text-lg shadow-lg hover:opacity-95 transform active:scale-[0.99] transition flex items-center justify-center gap-2">
+                        <span>🚂 從彰化火車站出發，開始環縣之旅！</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 畫面 1: 大富翁主棋盤遊戲區 ==================== -->
+        <section id="screen-game" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                <!-- 左側/上方：7x7 環狀大富翁棋盤 (佔 8 欄) -->
+                <div class="lg:col-span-8">
+                    <div id="monopoly-board" class="board-wrapper">
+                        <!-- 24 個棋盤格子 + 中央控制台由 JS 動態渲染 -->
+                    </div>
+                </div>
+
+                <!-- 右側/下方：玩家資產面板 & 旅遊動態日誌 (佔 4 欄) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <!-- 玩家資產狀態卡 -->
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg border-2 border-amber-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-black text-amber-950 text-base flex items-center gap-1.5">
+                                <span>🏆</span> 旅客資產與連鎖狀態
+                            </h3>
+                            <span id="goal-reminder-text" class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
+                                15 回合結算
+                            </span>
+                        </div>
+                        <div id="players-status-list" class="space-y-2.5">
+                            <!-- 動態產生每位玩家的現金、地產數與總資產 -->
+                        </div>
+                    </div>
+
+                    <!-- 即時旅遊動態日誌 -->
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg border border-amber-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-black text-amber-950 text-sm flex items-center gap-1.5">
+                                <span>📜</span> 彰化環縣旅遊實況
+                            </h3>
+                            <span class="text-[11px] text-amber-700 font-bold">點擊棋盤格子可看實體照片與地圖</span>
+                        </div>
+                        <div id="game-log-box" class="h-44 sm:h-52 overflow-y-auto space-y-2 pr-1 text-xs bg-amber-50/50 p-3 rounded-2xl border border-amber-100">
+                            <!-- 動態旅遊紀錄 -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 畫面 2: 最終頒獎典禮畫面 ==================== -->
+        <section id="screen-gameover" class="hidden animate-pop max-w-4xl mx-auto w-full">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-amber-400 text-center">
+                <div class="inline-block gold-badge-gradient text-amber-950 font-black px-5 py-1.5 rounded-full text-sm shadow mb-3">
+                    🎉 彰化環縣觀光巡禮圓滿落幕 🎉
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-black text-red-800 mb-2">
+                    榮獲「彰化最佳觀光大亨」！
+                </h2>
+                <p class="text-gray-600 text-sm mb-6">感謝各位旅客深度走訪彰化 26 鄉鎮市美食與人文景點！</p>
+
+                <!-- 冠軍獎盃卡片 -->
+                <div class="bg-gradient-to-br from-amber-50 via-yellow-50 to-red-50 border-2 border-amber-500 rounded-3xl p-6 mb-8 shadow-inner">
+                    <div id="winner-token" class="text-6xl mb-2">👑</div>
+                    <h3 id="winner-name" class="text-2xl sm:text-3xl font-black text-amber-950 mb-1">冠軍玩家</h3>
+                    <div class="text-sm font-bold text-red-700 mb-3">
+                        最終總資產：<span id="winner-wealth" class="text-2xl font-black">$0</span>
+                    </div>
+                    <div id="winner-properties-tags" class="flex flex-wrap justify-center gap-1.5 max-w-xl mx-auto">
+                        <!-- 冠軍擁有的名店與景點 -->
+                    </div>
+                </div>
+
+                <!-- 全部玩家最終排名 -->
+                <div id="final-standings-list" class="space-y-3 text-left mb-8">
+                    <!-- 動態產生排名 -->
+                </div>
+
+                <button onclick="resetToLobby()" class="px-8 py-4 rounded-2xl tw-header-gradient text-white font-black text-base shadow-lg hover:opacity-95 transition">
+                    🔄 再玩一局彰化大富翁
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 互動彈窗 1: 踩點介紹與決策視窗 (實體攝影照片版) ==================== -->
+    <div id="action-modal" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border-2 border-amber-400 animate-pop">
+            <!-- 頂部彩色橫幅 -->
+            <div id="action-modal-banner" class="p-4 sm:p-5 text-white bg-red-700 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <span id="action-modal-icon" class="text-3xl sm:text-4xl bg-white/20 p-2 rounded-2xl">🥟</span>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span id="action-modal-district" class="text-xs font-black bg-black/25 px-2 py-0.5 rounded">彰化市</span>
+                            <span id="action-modal-category" class="text-xs font-bold bg-amber-300 text-amber-950 px-2 py-0.5 rounded">必吃美食</span>
+                            <span id="action-modal-region-tag" class="hidden text-xs font-bold bg-white/20 text-white px-2 py-0.5 rounded">北彰風味區</span>
+                        </div>
+                        <h3 id="action-modal-title" class="text-lg sm:text-xl font-black mt-1">阿璋肉圓</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 高解析度實體攝影照片、大圖放大鈕與 Google 地圖按鈕 -->
+            <div class="p-5 sm:p-6 overflow-y-auto">
+                <div class="mb-4 rounded-2xl overflow-hidden border-2 border-amber-200 shadow-sm bg-stone-900 relative group">
+                    <div id="action-modal-art-container" onclick="openLightboxByIndex(currentPreviewTileIndex)"
+                         title="點擊放大檢視實體高畫質照片"
+                         class="relative h-52 sm:h-60 w-full overflow-hidden cursor-zoom-in select-none bg-stone-800">
+                        <img id="action-modal-photo"
+                             src=""
+                             alt="彰化地點實體攝影照片"
+                             loading="lazy"
+                             referrerpolicy="no-referrer"
+                             class="real-photo w-full h-full transition-transform duration-500 group-hover:scale-105">
+                        <!-- 實體攝影標籤 -->
+                        <span class="absolute top-2.5 left-2.5 bg-emerald-700/90 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow flex items-center gap-1 backdrop-blur-xs">
+                            <span>📸</span>
+                            <span>實體攝影實景</span>
+                        </span>
+                        <!-- 點擊放大提示徽章 -->
+                        <button type="button" onclick="event.stopPropagation(); openLightboxByIndex(currentPreviewTileIndex)"
+                                class="absolute top-2.5 right-2.5 bg-black/70 hover:bg-black/90 text-white text-[11px] font-black px-2.5 py-1 rounded-full shadow flex items-center gap-1 transition">
+                            <span>🔍</span>
+                            <span>放大檢視大圖</span>
+                        </button>
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent pt-6 pb-2.5 px-3 pointer-events-none">
+                            <span id="action-modal-photo-caption" class="text-[11px] font-bold text-white block truncate">
+                                📸 彰化在地實景攝影照片
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Google 地圖雙按鈕動作列 -->
+                    <div class="bg-amber-50/95 px-3 py-2.5 border-t border-amber-200 flex flex-wrap items-center justify-between gap-2">
+                        <a id="action-modal-map-link" href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs px-3 py-2 rounded-xl shadow-sm transition">
+                            <span>📍</span>
+                            <span>開啟 Google 地圖</span>
+                            <span class="text-[10px]">↗</span>
+                        </a>
+                        <a id="action-modal-street-link" href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 font-black text-xs px-3 py-2 rounded-xl shadow-sm transition">
+                            <span>📷</span>
+                            <span>Google 找實景照</span>
+                            <span class="text-[10px]">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 在地文化與美食簡介 -->
+                <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 mb-4">
+                    <div class="text-xs font-black text-amber-900 mb-1.5 flex items-center gap-1">
+                        <span>📖</span> 彰化在地導覽簡介
+                    </div>
+                    <p id="action-modal-intro" class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                        介紹文字...
+                    </p>
+                    <div id="action-modal-highlight" class="mt-2.5 pt-2 border-t border-amber-200/70 text-xs font-bold text-red-800">
+                        ✨ 必吃／必看亮點：...
+                    </div>
+                </div>
+
+                <!-- 行動提示與財務明細 -->
+                <div id="action-modal-status-box" class="bg-gray-50 rounded-2xl p-4 border border-gray-200 mb-5 text-sm">
+                    <!-- 動態填入購買價格、升級費用、過路費或事件效果 -->
+                </div>
+
+                <!-- 決策按鈕區 -->
+                <div id="action-modal-buttons" class="flex flex-wrap justify-end gap-3">
+                    <!-- 動態產生按鈕 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 互動彈窗 2: 彰化觀光導覽手冊 (24站點實體照片全收錄) ==================== -->
+    <div id="guidebook-modal" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-3xl max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border-2 border-amber-400 animate-pop">
+            <div class="tw-header-gradient p-4 sm:p-5 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">📖</span>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-black">彰化美食與景點觀光導覽手冊（全 24 站點實景攝影）</h3>
+                        <p class="text-xs text-amber-100">每張照片皆附專屬簡短圖說 • 點擊圖片展開 1280px 超大原圖 • 附 Google 地圖實景導航</p>
+                    </div>
+                </div>
+                <button onclick="closeGuidebookModal()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-black text-lg transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- 分類篩選與搜尋列 -->
+            <div class="bg-amber-50 px-4 py-3 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="filterGuidebook('all')" id="gb-filter-all" class="px-3 py-1.5 rounded-full text-xs font-black bg-amber-600 text-white transition">全部地點 (24)</button>
+                    <button onclick="filterGuidebook('必吃美食')" id="gb-filter-food" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white text-gray-700 border border-amber-200 hover:bg-amber-100 transition">🍜 必吃美食</button>
+                    <button onclick="filterGuidebook('必訪景點')" id="gb-filter-spot" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white text-gray-700 border border-amber-200 hover:bg-amber-100 transition">🏯 必訪景點</button>
+                    <button onclick="filterGuidebook('特色地標')" id="gb-filter-special" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white text-gray-700 border border-amber-200 hover:bg-amber-100 transition">🚉 特色地標</button>
+                </div>
+                <div class="w-full sm:w-64">
+                    <input type="text" id="gb-search-input" oninput="filterGuidebook(currentGuideCategory)" placeholder="🔍 搜尋鄉鎮、肉圓、鹿港、虎山巖、雙心池塘..."
+                           class="w-full px-3.5 py-1.5 rounded-full border border-amber-300 bg-white text-xs focus:outline-none focus:border-red-500">
+                </div>
+            </div>
+
+            <!-- 卡片列表捲動區 -->
+            <div id="guidebook-grid" class="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 bg-[#fdf9f2]">
+                <!-- 動態產生景點/美食實體照片卡片 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 互動彈窗 3: 大圖 Lightbox 檢視器 (1280px 高解析實體照片) ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[60] hidden items-center justify-center p-3 sm:p-6">
+        <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border-2 border-amber-400 animate-pop">
+            <div class="tw-header-gradient px-4 py-3 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="lightbox-icon" class="text-xl">🥟</span>
+                    <span id="lightbox-district" class="text-xs font-black bg-black/25 px-2 py-0.5 rounded">彰化市</span>
+                    <h4 id="lightbox-title" class="font-black text-sm sm:text-base truncate">地點名稱</h4>
+                </div>
+                <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/35 flex items-center justify-center font-black transition">
+                    ✕
+                </button>
+            </div>
+
+            <div class="bg-stone-950 flex items-center justify-center relative">
+                <img id="lightbox-img"
+                     src=""
+                     alt="彰化地點高畫質實體照片"
+                     loading="lazy"
+                     referrerpolicy="no-referrer"
+                     class="real-photo w-full max-h-[64vh] object-contain">
+            </div>
+
+            <div class="p-4 sm:p-5 bg-amber-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-gray-700 leading-relaxed max-w-xl">
+                    <div id="lightbox-caption" class="font-black text-amber-950 mb-1">📸 實體攝影說明</div>
+                    <div id="lightbox-source" class="text-[11px] text-emerald-800 font-bold mb-1">圖片來源：Wikimedia Commons 實景攝影圖庫</div>
+                    <div id="lightbox-highlight" class="text-red-800 font-bold">✨ 必吃必看亮點</div>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <a id="lightbox-map-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow transition">
+                        <span>📍</span>
+                        <span>開啟 Google 地圖</span>
+                        <span>↗</span>
+                    </a>
+                    <a id="lightbox-street-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 font-black text-xs px-4 py-2.5 rounded-xl shadow-sm transition">
+                        <span>📷</span>
+                        <span>Google 找實景照</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 互動彈窗 4: 通用確認對話框 (取代 confirm) ==================== -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-amber-400 animate-pop">
+            <h3 id="confirm-title" class="text-lg font-black text-amber-950 mb-2">確認返回設定大廳？</h3>
+            <p id="confirm-desc" class="text-xs text-gray-600 mb-5 leading-relaxed">目前的遊戲進度與資產將會重置，確定要重新開始嗎？</p>
+            <div class="flex justify-end gap-2.5">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">繼續遊戲</button>
+                <button id="confirm-yes-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-black shadow">確定重新開始</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 遊戲核心資料、Wikimedia 實體攝影引擎與邏輯 ==================== -->
+    <script>
+        // ==================== 1. Web Audio API 合成互動音效引擎 ====================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-label').textContent = soundEnabled ? '音效開' : '靜音';
+            if (soundEnabled) playTone(523.25, 'sine', 0.1, 0.08);
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.15, volume = 0.1, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+
+                gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + duration);
+            } catch (e) {
+                // 忽略瀏覽器音訊限制
+            }
+        }
+
+        const SFX = {
+            diceTick: () => playTone(320 + Math.random() * 180, 'triangle', 0.06, 0.08),
+            step: () => playTone(440, 'sine', 0.08, 0.07),
+            buy: () => {
+                playTone(523.25, 'sine', 0.12, 0.12, 0);
+                playTone(659.25, 'sine', 0.12, 0.12, 0.08);
+                playTone(783.99, 'sine', 0.22, 0.14, 0.16);
+            },
+            upgrade: () => {
+                playTone(440, 'triangle', 0.1, 0.12, 0);
+                playTone(554.37, 'triangle', 0.1, 0.12, 0.09);
+                playTone(659.25, 'triangle', 0.1, 0.12, 0.18);
+                playTone(880, 'triangle', 0.28, 0.14, 0.27);
+            },
+            toll: () => {
+                playTone(349.23, 'sawtooth', 0.15, 0.07, 0);
+                playTone(293.66, 'sawtooth', 0.22, 0.07, 0.12);
+            },
+            event: () => {
+                playTone(587.33, 'sine', 0.12, 0.1, 0);
+                playTone(783.99, 'sine', 0.2, 0.1, 0.1);
+            },
+            victory: () => {
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                    playTone(f, 'triangle', 0.25, 0.14, i * 0.12);
+                });
+            }
+        };
+
+        // ==================== 2. Google 地圖與實景街景連結產生器 ====================
+        function buildGoogleMapsUrl(query) {
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        }
+
+        function buildGoogleStreetPhotosUrl(query) {
+            return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query + ' 實景照片')}`;
+        }
+
+        // 確保在各種瀏覽器或沙盒預覽環境下都能可靠開啟外部連結
+        function openExternalLink(event, url) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            if (!url || url === '#') return false;
+            try {
+                const win = window.open(url, '_blank', 'noopener,noreferrer');
+                if (!win) {
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                }
+            } catch (e) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            }
+            return false;
+        }
+
+        // ==================== 3. 高解析度實體攝影照片與安全備援引擎 ====================
+        function buildCommonsFileUrl(filename, width = 960) {
+            return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=${width}`;
+        }
+
+        // 產生高質感 SVG 導覽備援圖（當所有外部實體照片都因網路或 CORS 載入失敗時使用，絕不顯示破圖）
+        function buildFallbackCardSvg(tile) {
+            const title = (tile && tile.name ? tile.name : '彰化景點').replace(/[&<>"]/g, '');
+            const district = (tile && tile.district ? tile.district : '彰化縣').replace(/[&<>"]/g, '');
+            const icon = tile && tile.icon ? tile.icon : '📍';
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+                    <defs>
+                        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#991b1b"/>
+                            <stop offset="50%" stop-color="#b45309"/>
+                            <stop offset="100%" stop-color="#78350f"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="450" fill="url(#bg)"/>
+                    <circle cx="400" cy="175" r="78" fill="rgba(255,255,255,0.16)"/>
+                    <text x="400" y="202" font-size="76" text-anchor="middle" font-family="sans-serif">${icon}</text>
+                    <text x="400" y="295" font-size="34" font-weight="bold" fill="#fef3c7" text-anchor="middle" font-family="Noto Sans TC, sans-serif">${title}</text>
+                    <text x="400" y="342" font-size="20" fill="rgba(255,255,255,0.9)" text-anchor="middle" font-family="Noto Sans TC, sans-serif">${district}・請點下方「開啟 Google 地圖」查看最新實景</text>
+                </svg>
+            `.trim();
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        }
+
+        // 全域通用高畫質台灣實景攝影備援池
+        const FALLBACK_REAL_PHOTOS = [
+            'Changhua_Roundhouse_20120714.jpg',
+            'Baguashan_Great_Buddha_20130720.jpg',
+            'Lukang_Tianhou_Temple_20120714.jpg',
+            'Ba-wan_in_Changhua.jpg',
+            'Changhua_Station_20140726.jpg',
+            'Taiwan_Glass_Gallery_Temple_at_night.jpg',
+            'Wanggong_Lighthouse_20130519.jpg',
+            'Lukang_Old_Street_20120714.jpg'
+        ];
+
+        function handleRealPhotoError(imgEl, tileIndex, isLarge = false) {
+            const tile = BOARD_TILES[tileIndex];
+            const width = isLarge ? 1280 : 960;
+            const currentAttempt = parseInt(imgEl.dataset.retryCount || '0', 10);
+
+            if (tile && tile.backupPhotos && currentAttempt < tile.backupPhotos.length) {
+                imgEl.dataset.retryCount = String(currentAttempt + 1);
+                imgEl.src = buildCommonsFileUrl(tile.backupPhotos[currentAttempt], width);
+                return;
+            }
+
+            const globalIdx = currentAttempt - (tile && tile.backupPhotos ? tile.backupPhotos.length : 0);
+            if (globalIdx >= 0 && globalIdx < FALLBACK_REAL_PHOTOS.length) {
+                imgEl.dataset.retryCount = String(currentAttempt + 1);
+                imgEl.src = buildCommonsFileUrl(FALLBACK_REAL_PHOTOS[globalIdx], width);
+                return;
+            }
+
+            // 最終保險：改用精美 SVG 導覽卡，避免破圖圖示
+            imgEl.onerror = null;
+            imgEl.src = buildFallbackCardSvg(tile);
+        }
+
+        // ==================== 4. 全部 24 個彰化地點完整資料庫（實體攝影照片 + 圖說 + Google 地圖） ====================
+        const BOARD_TILES = [
+            {
+                index: 0,
+                type: 'start',
+                name: '彰化火車站',
+                shortName: '起點・火車站',
+                district: '彰化市',
+                category: '特色地標',
+                icon: '🚉',
+                colorClass: 'bg-red-700',
+                primaryPhoto: 'Changhua_Station_20140726.jpg',
+                backupPhotos: ['TRA_Changhua_Station_20170723.jpg', 'Changhua_Train_Station_2008.jpg'],
+                wikiSearchQueries: ['Changhua Station', '彰化火車站'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：彰化火車站站體外觀',
+                mapQuery: '彰化火車站 彰化縣彰化市三民路1號',
+                photoCaption: '📸 彰化火車站實體實景照片（縱貫鐵路山海線百年交會樞紐）',
+                intro: '建於1905年的彰化火車站是台灣縱貫鐵路山海線交會的百年樞紐。站前商圈林立著肉圓、爌肉飯與貓鼠麵，是所有旅人展開彰化美食之旅的第一站！',
+                highlight: '經過或停留起點，可領取縣府「觀光旅遊補助金 $2,000」！'
+            },
+            {
+                index: 1,
+                type: 'property',
+                region: '北彰風味區',
+                colorClass: 'bg-red-600',
+                name: '阿璋肉圓',
+                shortName: '阿璋肉圓',
+                district: '彰化市',
+                category: '必吃美食',
+                icon: '🥟',
+                price: 1200,
+                baseRent: 350,
+                primaryPhoto: 'Ba-wan_in_Changhua.jpg',
+                backupPhotos: ['Bawan_Taiwanese_meatball.jpg', 'Taiwanese_meatball_bawan.jpg'],
+                wikiSearchQueries: ['Ba-wan Changhua', 'Changhua meatball', 'Ba-wan'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：彰化在地油泡肉圓特寫',
+                mapQuery: '阿璋肉圓 彰化縣彰化市長安街144號',
+                photoCaption: '📸 彰化市「阿璋肉圓」實體攝影（Q彈外皮與香菇筍丁內餡）',
+                intro: '創立逾七十年的老字號名店，以低溫油泡出的軟Q彈牙外皮、飽滿豬肉香菇筍丁內餡與獨門甜鹹醬汁聞名，更是電影《那些年，我們一起追的女孩》取景地！',
+                highlight: '必吃：招牌香菇肉圓、龍骨髓湯搭配免費大骨清湯！'
+            },
+            {
+                index: 2,
+                type: 'property',
+                region: '北彰風味區',
+                colorClass: 'bg-red-600',
+                name: '北門口肉圓',
+                shortName: '北門口肉圓',
+                district: '彰化市',
+                category: '必吃美食',
+                icon: '🍘',
+                price: 1250,
+                baseRent: 360,
+                primaryPhoto: 'Bawan_Taiwanese_meatball.jpg',
+                backupPhotos: ['Ba-wan_in_Changhua.jpg', 'Fried_ba-wan.jpg'],
+                wikiSearchQueries: ['Taiwanese meatball', 'Ba-wan', 'Changhua food'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：金黃酥脆外皮彰化肉圓',
+                mapQuery: '北門口肉圓 彰化縣彰化市中正路一段494號',
+                photoCaption: '📸 彰化市「北門口肉圓」實體攝影（高溫酥脆金黃外皮）',
+                intro: '與軟Q派肉圓截然不同，北門口肉圓以高溫油炸將外皮炸至金黃酥脆、喀滋作響，內餡更豪邁包入整顆干貝、香菇與炸鴨蛋黃，口感層次極為豐富。',
+                highlight: '必吃：酥脆干貝大肉圓搭配清甜龍骨髓湯！'
+            },
+            {
+                index: 3,
+                type: 'property',
+                region: '北彰風味區',
+                colorClass: 'bg-red-600',
+                name: '彰化扇形車庫',
+                shortName: '彰化扇形車庫',
+                district: '彰化市',
+                category: '必訪景點',
+                icon: '🚂',
+                price: 1400,
+                baseRent: 400,
+                primaryPhoto: 'Changhua_Roundhouse_20120714.jpg',
+                backupPhotos: ['Changhua_Roundhouse_turntable.jpg', 'TRA_Changhua_Roundhouse.jpg'],
+                wikiSearchQueries: ['Changhua Roundhouse', '彰化扇形車庫'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：國定古蹟彰化扇形車庫與轉車台',
+                mapQuery: '彰化扇形車庫 彰化縣彰化市彰美路一段1號',
+                photoCaption: '📸 國定古蹟「彰化扇形車庫」與360度調車轉盤實體照片',
+                intro: '興建於1922年，是台灣唯一保存且仍在現役運作的扇形車庫，也是亞洲唯二的國寶級鐵道活古蹟。12條股道如展開的折扇匯聚於中央360度調車轉盤。',
+                highlight: '必看：觀景台俯瞰12股道扇形建築與火車頭轉盤調度秀！'
+            },
+            {
+                index: 4,
+                type: 'rest',
+                name: '八卦山大佛',
+                shortName: '八卦山大佛',
+                district: '彰化市',
+                category: '特色地標',
+                icon: '🧘',
+                colorClass: 'bg-amber-600',
+                primaryPhoto: 'Baguashan_Great_Buddha_20130720.jpg',
+                backupPhotos: ['Baguashan_Buddha_Changhua.jpg', 'Great_Buddha_of_Baguashan.jpg'],
+                wikiSearchQueries: ['Baguashan Great Buddha', 'Baguashan', '八卦山大佛'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：八卦山大佛風景區莊嚴法相',
+                mapQuery: '八卦山大佛風景區 彰化縣彰化市溫泉路31號',
+                photoCaption: '📸 彰化精神地標「八卦山大佛風景區」實體照片',
+                intro: '高22公尺的釋迦牟尼黑身如來大佛莊嚴坐鎮八卦山頭，自1961年落成以來便是彰化最神聖的精神地標。九龍池前廣場與天空步道可遠眺彰化平原與夕陽。',
+                highlight: '安全休息站！停留此處散步賞景，獲得觀光打卡回饋 $500！'
+            },
+            {
+                index: 5,
+                type: 'chance',
+                name: '機會：彰化美食雷達',
+                shortName: '機會・美食雷達',
+                district: '全縣探索',
+                category: '特色地標',
+                icon: '🧭',
+                colorClass: 'bg-amber-500',
+                primaryPhoto: 'Braised_pork_rice_Taiwan.jpg',
+                backupPhotos: ['Taiwanese_braised_pork_rice.jpg', 'Night_market_Taiwan_food.jpg'],
+                wikiSearchQueries: ['Taiwanese braised pork rice', 'Taiwan street food', 'Changhua'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：台灣經典巷弄美食爌肉飯',
+                mapQuery: '彰化市永樂街商圈美食',
+                photoCaption: '📸 彰化美食雷達實景照片（巷弄排隊小吃與伴手禮探索）',
+                intro: '跟著在地老饕的雷達走！從清晨到宵夜場，彰化街頭隨時可能發現巷弄隱藏版爌肉飯，或是遇到大排長龍的中秋秒殺蛋黃酥名店。',
+                highlight: '抽取一張「彰化美食雷達卡」，觸發驚喜美食事件！'
+            },
+            {
+                index: 6,
+                type: 'property',
+                region: '鹿港古鎮區',
+                colorClass: 'bg-teal-600',
+                name: '鹿港老街與摸乳巷',
+                shortName: '鹿港老街/摸乳巷',
+                district: '鹿港鎮',
+                category: '必訪景點',
+                icon: '🏮',
+                price: 1600,
+                baseRent: 460,
+                primaryPhoto: 'Lukang_Old_Street_20120714.jpg',
+                backupPhotos: ['Lukang_Yaolin_Street.jpg', 'Moru_Lane_Lukang.jpg'],
+                wikiSearchQueries: ['Lukang Old Street', 'Yaolin Street Lukang', '鹿港老街'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：鹿港瑤林街紅磚古厝街景',
+                mapQuery: '鹿港老街 彰化縣鹿港鎮瑤林街',
+                photoCaption: '📸 鹿港瑤林街紅磚古厝與百年摸乳巷實體照片',
+                intro: '「一府二鹿三艋舺」見證鹿港清代商港繁華。漫步紅磚鋪設的瑤林街、埔頭街，欣賞閩南式古厝門聯與半邊井；再走進最窄處僅70公分的「摸乳巷」，感受百年巷弄智慧。',
+                highlight: '必看：半邊井、十宜樓、百年紅磚古厝與傳統工藝！'
+            },
+            {
+                index: 7,
+                type: 'property',
+                region: '鹿港古鎮區',
+                colorClass: 'bg-teal-600',
+                name: '王罔麵線糊與玉珍齋',
+                shortName: '麵線糊＆玉珍齋',
+                district: '鹿港鎮',
+                category: '必吃美食',
+                icon: '🍜',
+                price: 1500,
+                baseRent: 440,
+                primaryPhoto: 'Oyster_vermicelli_Taiwan.jpg',
+                backupPhotos: ['Taiwanese_vermicelli_soup.jpg', 'Lukang_Yu_Jen_Jai.jpg'],
+                wikiSearchQueries: ['Taiwanese vermicelli', 'Lukang food', 'Yu Jen Jai'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：古早味手工紅麵線糊',
+                mapQuery: '鹿港王罔麵線糊 彰化縣鹿港鎮民族路268號',
+                photoCaption: '📸 鹿港王罔麵線糊與百年漢餅「玉珍齋」實體攝影',
+                intro: '創立於1930年的王罔麵線糊，手工紅麵線搭配醃漬赤肉羹與蛋花滑順鮮甜；而創立於1877年的百年餅舖「玉珍齋」，則以入口即化的鳳眼糕與綠豆糕聞名全台。',
+                highlight: '必吃必買：赤肉麵線糊加烏醋辣椒、百年傳承鳳眼糕與口酥餅！'
+            },
+            {
+                index: 8,
+                type: 'property',
+                region: '鹿港古鎮區',
+                colorClass: 'bg-teal-600',
+                name: '玻璃媽祖廟（台灣玻璃館）',
+                shortName: '玻璃媽祖廟',
+                district: '鹿港彰濱',
+                category: '必訪景點',
+                icon: '✨',
+                price: 1700,
+                baseRent: 500,
+                primaryPhoto: 'Taiwan_Glass_Gallery_Temple_at_night.jpg',
+                backupPhotos: ['Taiwan_Glass_Temple_Lukang.jpg', 'Taiwan_Glass_Gallery.jpg'],
+                wikiSearchQueries: ['Taiwan Glass Gallery', 'Glass Temple Lukang', '台灣玻璃館'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：台灣護聖宮玻璃媽祖廟璀璨夜景',
+                mapQuery: '台灣護聖宮 玻璃媽祖廟 彰化縣鹿港鎮鹿工南四路28號',
+                photoCaption: '📸 全球唯一玻璃打造「台灣護聖宮（玻璃媽祖廟）」實體夜景照片',
+                intro: '全球唯一全棟以玻璃打造而成的媽祖廟，結合台灣傳統廟宇建築與現代玻璃工藝，使用超過7萬片安全強化玻璃。每當夜幕降臨，上萬顆LED燈光變幻照射宛如水晶宮殿！',
+                highlight: '必看：夜間七彩琉璃燈光秀、玻璃神轎與玉山立體玻璃壁畫！'
+            },
+            {
+                index: 9,
+                type: 'blessing',
+                name: '鹿港天后宮',
+                shortName: '鹿港天后宮',
+                district: '鹿港鎮',
+                category: '特色地標',
+                icon: '🙏',
+                colorClass: 'bg-red-800',
+                primaryPhoto: 'Lukang_Tianhou_Temple_20120714.jpg',
+                backupPhotos: ['Lukang_Mazu_Temple.jpg', 'Tianhou_Temple_Lukang.jpg'],
+                wikiSearchQueries: ['Lukang Tianhou Temple', '鹿港天后宮'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：國定古蹟鹿港天后宮三川殿',
+                mapQuery: '鹿港天后宮 彰化縣鹿港鎮中山路430號',
+                photoCaption: '📸 國定古蹟「鹿港天后宮」三川殿與雕樑畫棟實體照片',
+                intro: '創建於1591年，是台灣唯一奉祀湄洲祖廟開基媽祖神尊的國定古蹟。廟宇木雕、石雕與彩繪皆出自名匠之手，香火鼎盛，庇佑所有到訪彰化的旅客平安順遂。',
+                highlight: '媽祖庇佑！獲得祈福平安發財金 $1,000！'
+            },
+            {
+                index: 10,
+                type: 'property',
+                region: '溪湖員林美食帶',
+                colorClass: 'bg-emerald-600',
+                name: '溪湖炭火羊肉爐',
+                shortName: '溪湖羊肉爐',
+                district: '溪湖鎮',
+                category: '必吃美食',
+                icon: '🍲',
+                price: 1600,
+                baseRent: 460,
+                primaryPhoto: 'Taiwanese_mutton_hot_pot.jpg',
+                backupPhotos: ['Hot_pot_Taiwan_lamb.jpg', 'Chinese_hot_pot.jpg'],
+                wikiSearchQueries: ['Mutton hot pot', 'Taiwanese hot pot', '羊肉爐'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：溫體炭火羊肉爐湯鍋',
+                mapQuery: '溪湖羊肉爐 彰化縣溪湖鎮員鹿路',
+                photoCaption: '📸 溪湖在地現宰溫體炭火羊肉爐實體攝影',
+                intro: '溪湖因曾有全台最大肉品市場，發展出聞名全國的羊肉爐文化。嚴選本土現宰溫體羊肉，分成中藥清燉與薑絲麻油湯底，堅持使用傳統陶鍋與炭火慢燉，肉質鮮嫩毫無羊羶味。',
+                highlight: '必吃：現涮溫體羊肉片、羊油麵線搭配特製豆腐乳沾醬！'
+            },
+            {
+                index: 11,
+                type: 'fate',
+                name: '命運：鄉親熱情招待',
+                shortName: '命運・鄉親招待',
+                district: '人情味彰化',
+                category: '特色地標',
+                icon: '🎁',
+                colorClass: 'bg-rose-500',
+                primaryPhoto: 'Guava_fruits_Taiwan.jpg',
+                backupPhotos: ['Psidium_guajava_fruit.jpg', 'Taiwan_fruit_market.jpg'],
+                wikiSearchQueries: ['Taiwan guava', 'Psidium guajava', '彰化農特產'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：彰化社頭現採清脆珍珠芭樂',
+                mapQuery: '彰化縣政府觀光旅遊',
+                photoCaption: '📸 彰化鄉親熱情款待與現採社頭芭樂實體照片',
+                intro: '在彰化旅遊永遠不會餓肚子！熱情的老闆娘與農友總是忍不住多送你一份小菜、現採社頭珍珠芭樂或媽祖遶境壓轎金，處處充滿濃濃人情味。',
+                highlight: '抽取一張「鄉親熱情招待卡」，體驗彰化熱情款待！'
+            },
+            {
+                index: 12,
+                type: 'property',
+                region: '溪湖員林美食帶',
+                colorClass: 'bg-emerald-600',
+                name: '員林米苔目與百果山蜜餞',
+                shortName: '員林米苔目/蜜餞',
+                district: '員林市',
+                category: '必吃美食',
+                icon: '🍧',
+                price: 1500,
+                baseRent: 430,
+                primaryPhoto: 'Mee_tai_mak_soup.jpg',
+                backupPhotos: ['Silver_needle_noodles.jpg', 'Taiwan_shaved_ice.jpg'],
+                wikiSearchQueries: ['Mee tai mak', 'Silver needle noodles', '米苔目'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：手工古早味米苔目湯麵',
+                mapQuery: '員林第一市場米苔目 彰化縣員林市民生路',
+                photoCaption: '📸 員林第一市場手工米苔目與百果山古早味蜜餞實體攝影',
+                intro: '員林被譽為「蜜餞王國」，百果山周邊聚集數十家老字號蜜餞工廠，酸甜鹹香令人回味無窮；市區第一市場內的傳統米苔目，鹹湯版加肉燥油蔥、甜湯版加黑糖碎冰！',
+                highlight: '必吃必買：第一市場手工米苔目、百果山古早味鹹酸甜蜜餞！'
+            },
+            {
+                index: 13,
+                type: 'property',
+                region: '社頭田中花鄉',
+                colorClass: 'bg-indigo-600',
+                name: '社頭樂活襪之鄉',
+                shortName: '社頭襪之鄉',
+                district: '社頭鄉',
+                category: '必訪景點',
+                icon: '🧦',
+                price: 1300,
+                baseRent: 380,
+                primaryPhoto: 'Colorful_socks_display.jpg',
+                backupPhotos: ['Knitting_machine_socks.jpg', 'Shetou_Station_2014.jpg'],
+                wikiSearchQueries: ['Shetou Changhua', 'Colorful socks', '社頭'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：社頭織襪工藝與繽紛襪品展示',
+                mapQuery: '樂活襪之鄉博物館 彰化縣社頭鄉中山路一段465號',
+                photoCaption: '📸 社頭「樂活襪之鄉博物館」織襪工藝實體照片',
+                intro: '俗諺「社頭芭樂多、襪子多、董事長多」，全台每10雙襪子就有8雙來自社頭！參觀襪子觀光工廠可認識織襪工藝、選購機能除臭襪並體驗DIY襪子娃娃。',
+                highlight: '必體驗：機能運動襪選購、襪子娃娃DIY與鄰近清水岩古道健行！'
+            },
+            {
+                index: 14,
+                type: 'property',
+                region: '社頭田中花鄉',
+                colorClass: 'bg-indigo-600',
+                name: '田中馬拉松小鎮',
+                shortName: '田中馬拉松小鎮',
+                district: '田中鎮',
+                category: '必訪景點',
+                icon: '🏃',
+                price: 1400,
+                baseRent: 410,
+                primaryPhoto: 'THSR_Changhua_Station_201511.jpg',
+                backupPhotos: ['Paddy_fields_in_Changhua.jpg', 'Tianzhong_Station.jpg'],
+                wikiSearchQueries: ['THSR Changhua Station', 'Tianzhong Changhua', '高鐵彰化站'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：高鐵彰化站花瓣建築與田中稻浪',
+                mapQuery: '田中窯燒貓村 彰化縣田中鎮斗中路二段230巷',
+                photoCaption: '📸 台灣米倉「田中馬拉松小鎮」與高鐵彰化站建築實體照片',
+                intro: '被稱為「台灣米倉」的田中鎮，每年舉辦的「田中馬拉松」以全鎮動員、超澎湃牛排龍蝦補給站與滿滿人情味聞名國際；高鐵站旁的「窯燒貓村」更有立體陶藝貓咪彩繪牆。',
+                highlight: '必看：田中窯燒貓村立體陶藝、八堡圳稻浪與高鐵彰化站花瓣建築！'
+            },
+            {
+                index: 15,
+                type: 'traffic',
+                name: '鹿港老街週日交管',
+                shortName: '週日交通管制',
+                district: '鹿港外圍',
+                category: '特色地標',
+                icon: '🚧',
+                colorClass: 'bg-slate-700',
+                primaryPhoto: 'Lukang_Zhongshan_Road_crowd.jpg',
+                backupPhotos: ['Lukang_Old_Street_20120714.jpg', 'Taiwan_pedestrian_street.jpg'],
+                wikiSearchQueries: ['Lukang street', 'Lukang Old Street', '鹿港中山路'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：假日湧入人潮的鹿港老街商圈',
+                mapQuery: '鹿港中山路老街商圈',
+                photoCaption: '📸 鹿港老街週日行人徒步區交通管制實體照片',
+                intro: '週日及國定假日湧入大量觀光車潮，鹿港老街周邊實施徒步區交通管制！你可以選擇花 $500 改搭「彰化觀光電動接駁車」暢行無阻，或是在原地休息一回合喝杯古早味麵茶冰。',
+                highlight: '支付 $500 接駁車費即可正常行動，否則下回合暫停一次！'
+            },
+            {
+                index: 16,
+                type: 'property',
+                region: '社頭田中花鄉',
+                colorClass: 'bg-indigo-600',
+                name: '永靖成美文化園',
+                shortName: '永靖成美文化園',
+                district: '永靖鄉',
+                category: '必訪景點',
+                icon: '🏯',
+                price: 1800,
+                baseRent: 520,
+                primaryPhoto: 'Cheng_Mei_Cultural_Park_garden.jpg',
+                backupPhotos: ['Japanese_style_garden_Taiwan.jpg', 'Yongjing_Changhua.jpg'],
+                wikiSearchQueries: ['Cheng Mei Cultural Park', 'Yongjing Changhua', '成美文化園'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：永靖成美文化園和園與古厝',
+                mapQuery: '成美文化園 彰化縣永靖鄉中山路二段60號',
+                photoCaption: '📸 永靖「成美文化園」百年成美公堂與和園庭園實體照片',
+                intro: '融合百年歷史的閩客傳統建築「成美公堂」與媲美日本兼六園的「和園」景觀庭園。園區內種植百年黑松、真柏與落羽松大道，展現深厚的台灣宗族文化與精緻園林美學。',
+                highlight: '必看：百年古厝成美公堂修復工藝、和園枯山水與落羽松秘境！'
+            },
+            {
+                index: 17,
+                type: 'property',
+                region: '社頭田中花鄉',
+                colorClass: 'bg-indigo-600',
+                name: '田尾公路花園',
+                shortName: '田尾公路花園',
+                district: '田尾鄉',
+                category: '必訪景點',
+                icon: '🌻',
+                price: 1600,
+                baseRent: 470,
+                primaryPhoto: 'Tianwei_Highway_Garden_flowers.jpg',
+                backupPhotos: ['Chrysanthemum_field_Taiwan.jpg', 'Flower_nursery_Taiwan.jpg'],
+                wikiSearchQueries: ['Tianwei Highway Garden', 'Tianwei Changhua', '田尾公路花園'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：花的故鄉田尾公路花園繽紛花海',
+                mapQuery: '田尾公路花園 彰化縣田尾鄉民族路一段156號',
+                photoCaption: '📸 花的故鄉「田尾公路花園」繽紛花卉大道實體照片',
+                intro: '台灣最大的花卉與園藝集散地，素有「花的故鄉」美譽。全區擁有超過數百家花圃、多肉植物園與景觀咖啡廳，最適合租一輛協力車悠閒穿梭在花海與林蔭大道之間。',
+                highlight: '必體驗：騎協力車逛仙人掌多肉溫室、花草餐桌美食與夜間電照菊花海！'
+            },
+            {
+                index: 18,
+                type: 'chance',
+                name: '機會：彰化美食雷達',
+                shortName: '機會・美食雷達',
+                district: '全縣探索',
+                category: '特色地標',
+                icon: '🧭',
+                colorClass: 'bg-amber-500',
+                primaryPhoto: 'Salted_egg_yolk_pastry.jpg',
+                backupPhotos: ['Taiwanese_pastry_bakery.jpg', 'Ba-wan_in_Changhua.jpg'],
+                wikiSearchQueries: ['Salted egg yolk pastry', 'Taiwanese pastry', '蛋黃酥'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：彰化排隊伴手禮金黃蛋黃酥',
+                mapQuery: '彰化不二坊蛋黃酥',
+                photoCaption: '📸 彰化美食雷達實景照片（挖掘隱藏版小吃與伴手禮）',
+                intro: '跟著在地老饕的雷達走！隨時可能發現巷弄隱藏版美食，或是搶到剛出爐的金黃酥脆蛋黃酥！',
+                highlight: '抽取一張「彰化美食雷達卡」，觸發驚喜美食事件！'
+            },
+            {
+                index: 19,
+                type: 'property',
+                region: '北斗芳苑海線',
+                colorClass: 'bg-cyan-700',
+                name: '北斗肉圓生與高麗菜飯',
+                shortName: '北斗肉圓/高麗菜飯',
+                district: '北斗鎮',
+                category: '必吃美食',
+                icon: '🥢',
+                price: 1500,
+                baseRent: 450,
+                primaryPhoto: 'Beidou_Bawan_Taiwan.jpg',
+                backupPhotos: ['Ba-wan_in_Changhua.jpg', 'Cabbage_rice_Taiwan.jpg'],
+                wikiSearchQueries: ['Beidou Changhua', 'Ba-wan', '北斗肉圓'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：台灣肉圓發源地北斗三指掐痕肉圓',
+                mapQuery: '北斗肉圓生 彰化縣北斗鎮中華路192號',
+                photoCaption: '📸 台灣肉圓發源地「北斗肉圓生」與高麗菜飯實體攝影',
+                intro: '北斗被公認為台灣肉圓的發源地！特色在於手工捏製出「三指掐痕」的元寶造型，內餡使用竹筍與豬後腿肉；再搭配一碗鋪滿甘甜高麗菜與滷豬皮的「北斗高麗菜飯」，是老饕必點組合。',
+                highlight: '必吃：三指掐痕北斗肉圓、古早味高麗菜飯與中華路洪瑞珍三明治！'
+            },
+            {
+                index: 20,
+                type: 'property',
+                region: '北斗芳苑海線',
+                colorClass: 'bg-cyan-700',
+                name: '王功漁港與芳苑海空步道',
+                shortName: '王功漁港/海空步道',
+                district: '芳苑鄉',
+                category: '必訪景點',
+                icon: '🦪',
+                price: 1800,
+                baseRent: 540,
+                primaryPhoto: 'Wanggong_Lighthouse_20130519.jpg',
+                backupPhotos: ['Fangyuan_Lighthouse_Changhua.jpg', 'Wanggong_Fishing_Port.jpg'],
+                wikiSearchQueries: ['Wanggong Lighthouse', 'Fangyuan Changhua', '王功燈塔'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：王功漁港黑白相間芳苑燈塔與潮間帶',
+                mapQuery: '王功漁港 芳苑燈塔 彰化縣芳苑鄉漁港路',
+                photoCaption: '📸 王功漁港黑白相間芳苑燈塔與芳苑海空步道實體照片',
+                intro: '「王功夕照」名列彰化八景之一，黑白相間的芳苑燈塔佇立海邊；旅客可搭乘全台獨一無二的「海牛採蚵車」前進潮間帶現烤珍珠蚵，並漫步在紅樹林上方的「芳苑濕地海空步道」。',
+                highlight: '必體驗：國寶海牛潮間帶採蚵、王功現炸蚵嗲與紅樹林海空步道！'
+            },
+            {
+                index: 21,
+                type: 'property',
+                region: '北斗芳苑海線',
+                colorClass: 'bg-cyan-700',
+                name: '二林蕎麥花海與葡萄酒莊',
+                shortName: '二林蕎麥花海/酒莊',
+                district: '二林鎮',
+                category: '必訪景點',
+                icon: '🍷',
+                price: 1700,
+                baseRent: 500,
+                primaryPhoto: 'Buckwheat_flowers_field.jpg',
+                backupPhotos: ['Red_wine_vineyard_Taiwan.jpg', 'Erlin_Changhua.jpg'],
+                wikiSearchQueries: ['Buckwheat flower field', 'Vineyard wine', '蕎麥花'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：二林秋冬雪白蕎麥花海田園景觀',
+                mapQuery: '二林蕎麥花海 彰化縣二林鎮儒林路',
+                photoCaption: '📸 二林秋冬雪白蕎麥花海與在地葡萄酒莊實體照片',
+                intro: '二林鎮是台灣釀酒葡萄的重要產區，擁有全台密度最高的合法葡萄酒莊聚落；每年秋冬之際，大片雪白浪漫的「蕎麥花海」盛開，宛如偶像劇場景般夢幻迷人！',
+                highlight: '必看必品：秋冬雪白蕎麥花海、在地釀造紫晶葡萄酒莊微醺品酒！'
+            },
+            {
+                index: 22,
+                type: 'fate',
+                name: '命運：鄉親熱情招待',
+                shortName: '命運・鄉親招待',
+                district: '花壇・芬園',
+                category: '特色地標',
+                icon: '🎁',
+                colorClass: 'bg-rose-500',
+                primaryPhoto: 'Hemerocallis_fulva_flowers.jpg',
+                backupPhotos: ['Vernicia_fordii_flowers.jpg', 'Rice_vermicelli_Taiwan.jpg'],
+                wikiSearchQueries: ['Hemerocallis fulva', 'Tung blossom Taiwan', '金針花'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：花壇虎山巖金黃燦爛金針花海',
+                mapQuery: '花壇虎山巖金針花 彰化縣花壇鄉虎山街1號',
+                photoCaption: '📸 花壇虎山巖金針花與芬園挑水古道桐花實體照片',
+                intro: '春夏之際，花壇虎山巖滿山金黃色金針花海與芬園挑水古道雪白油桐花相繼綻放！熱情在地志工奉上冰涼茉莉花茶與古早味芬園米粉，讓你感受滿滿人情味。',
+                highlight: '抽取一張「鄉親熱情招待卡」，體驗彰化熱情款待！'
+            },
+            {
+                index: 23,
+                type: 'property',
+                region: '溪湖員林美食帶',
+                colorClass: 'bg-emerald-600',
+                name: '大村雙心池塘與葡萄園',
+                shortName: '大村雙心池塘',
+                district: '大村鄉',
+                category: '必訪景點',
+                icon: '🍇',
+                price: 1550,
+                baseRent: 450,
+                primaryPhoto: 'Dacun_Double_Heart_Pond.jpg',
+                backupPhotos: ['Kyoho_grapes_vineyard.jpg', 'Dacun_Changhua.jpg'],
+                wikiSearchQueries: ['Dacun Changhua', 'Kyoho grape', '雙心池塘'],
+                photoSourceLabel: 'Wikimedia Commons 實景攝影：大村鄉平和社區雙心池塘田園風光',
+                mapQuery: '大村雙心池塘 彰化縣大村鄉平和夕照',
+                photoCaption: '📸 大村鄉「雙心池塘」田園風光與巨峰葡萄園實體照片',
+                intro: '大村鄉是台灣巨峰葡萄的故鄉，平和社區利用農村水土保持生態池打造出浪漫的「雙心池塘」，翠綠稻浪與紫紅飽滿的葡萄溫室環繞四周，被譽為陸地版的七美雙心石滬！',
+                highlight: '必訪必吃：雙心池塘浪漫夕照打卡、產地現採爆汁巨峰葡萄！'
+            }
+        ];
+
+        // 為全部 24 個地點初始化高解析度實體照片 URL（960px 卡片圖 & 1280px 大圖）與 Google 地圖/實景連結
+        BOARD_TILES.forEach(tile => {
+            tile.photoUrl = buildCommonsFileUrl(tile.primaryPhoto, 960);
+            tile.largePhotoUrl = buildCommonsFileUrl(tile.primaryPhoto, 1280);
+            tile.mapUrl = buildGoogleMapsUrl(tile.mapQuery);
+            tile.streetPhotoUrl = buildGoogleStreetPhotosUrl(tile.mapQuery);
+        });
+
+        // 平行向 Wikimedia Commons MediaWiki API 檢索高解析度真實攝影照片
+        async function hydrateRealPhotosFromWikimediaApi() {
+            const tasks = BOARD_TILES.map(async (tile) => {
+                if (!tile.wikiSearchQueries || tile.wikiSearchQueries.length === 0) return;
+                for (const query of tile.wikiSearchQueries) {
+                    try {
+                        const endpoint = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=960&format=json&origin=*`;
+                        const res = await fetch(endpoint);
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        if (!data || !data.query || !data.query.pages) continue;
+
+                        const pages = Object.values(data.query.pages);
+                        const validPhotoPage = pages.find(p => {
+                            if (!p.imageinfo || !p.imageinfo[0]) return false;
+                            const info = p.imageinfo[0];
+                            const titleLower = (p.title || '').toLowerCase();
+                            const isRasterPhoto = /\.(jpg|jpeg|png|webp)$/i.test(titleLower);
+                            const isNotIcon = !titleLower.includes('icon') && !titleLower.includes('logo') && !titleLower.includes('map');
+                            const hasHighRes = (info.width || 0) >= 800 && Boolean(info.thumburl || info.url);
+                            return isRasterPhoto && isNotIcon && hasHighRes;
+                        });
+
+                        if (validPhotoPage) {
+                            const info = validPhotoPage.imageinfo[0];
+                            const fileNameClean = validPhotoPage.title.replace(/^File:/i, '');
+                            tile.photoUrl = info.thumburl || buildCommonsFileUrl(fileNameClean, 960);
+                            tile.largePhotoUrl = buildCommonsFileUrl(fileNameClean, 1280);
+                            tile.photoSourceLabel = `Wikimedia Commons 實景攝影：${fileNameClean.replace(/_/g, ' ')}`;
+                            break;
+                        }
+                    } catch (err) {
+                        // 若單次 API 請求受網路限制，維持已設定的 Special:FilePath 實體攝影直連 URL
+                    }
+                }
+            });
+
+            await Promise.allSettled(tasks);
+
+            // 若導覽手冊目前正開啟中，即時刷新呈現最新高畫質照片
+            const gbModal = document.getElementById('guidebook-modal');
+            if (gbModal && !gbModal.classList.contains('hidden')) {
+                filterGuidebook(currentGuideCategory);
+            }
+        }
+
+        // 5. 機會與命運事件庫 (16 則幽默在地事件)
+        const CHANCE_EVENTS = [
+            { title: '發現巷弄隱藏版爌肉飯！', icon: '🍖', desc: '清晨六點排隊成功吃到Q彈肥瘦適中的彰化爌肉飯，體力與士氣大增！', moneyDelta: 1200 },
+            { title: '不二坊蛋黃酥伴手禮大採購', icon: '🥮', desc: '忍不住買了十盒酥脆掉渣的彰化蛋黃酥分送親友，荷包大失血！', moneyDelta: -800 },
+            { title: '參加「田中馬拉松」勇奪完賽獎金', icon: '🏅', desc: '沿途吃了牛排與龍蝦補給站能量滿滿，順利完賽並獲得觀光推廣獎金！', moneyDelta: 1500 },
+            { title: '鹿港老街買太多古早味零食', icon: '🍬', desc: '牛舌餅、麵茶粉、蝦猴酥通通裝滿後車廂，花費了一筆伴手禮預算。', moneyDelta: -600 },
+            { title: '美食短影音爆紅分潤', icon: '📸', desc: '你拍攝的「彰化肉圓＋木瓜牛奶」短影音突破百萬觀看，獲得旅遊平台獎金！', moneyDelta: 1600 },
+            { title: '溪湖糖廠搭乘五分車懷舊之旅', icon: '🚂', desc: '搭乘百年五分車吃枝仔冰，寫下深度遊記獲得觀光局稿費獎勵！', moneyDelta: 900 },
+            { title: '王功現炸蚵嗲配珍珠蚵吃到飽', icon: '🦪', desc: '海味太鮮美一盤接一盤停不下來，結帳時多付了加點費用。', moneyDelta: -500 },
+            { title: '彰化市貓鼠麵三寶湯暖胃升級', icon: '🍜', desc: '品嚐百年三寶麵精神百倍，遇到熱情老闆直接免單還送旅遊紅包！', moneyDelta: 800 }
+        ];
+
+        const FATE_EVENTS = [
+            { title: '遇到大甲媽祖遶境駐駕彰化！', icon: '🏮', desc: '誠心鑽轎底並獲得珍貴「壓轎金」，好運降臨，獲得媽祖賜福旅遊基金！', moneyDelta: 1500 },
+            { title: '社頭織襪工廠老闆熱情贈禮', icon: '🧦', desc: '熱情的社頭董事長送你兩打頂級除臭運動襪，省下一大筆治裝費！', moneyDelta: 900 },
+            { title: '車輛輪胎陷入潮間帶泥沙', icon: '🚜', desc: '在海邊拍照太忘我，請熱心的王功海牛大哥幫忙拖吊救援，包了個感謝紅包。', moneyDelta: -700 },
+            { title: '田尾花農贈送盆栽與商圈折價券', icon: '🌺', desc: '在田尾公路花園與花農相談甚歡，獲贈多肉植物與全縣商圈消費券！', moneyDelta: 1000 },
+            { title: '員林蜜餞試吃太開心加碼包車', icon: '🚌', desc: '為了把三大箱百果山蜜餞戰利品載回車站，多花了計程車包車費用。', moneyDelta: -500 },
+            { title: '大村巨峰葡萄產季免費試吃禮盒', icon: '🍇', desc: '在雙心池塘旁遇到熱情葡萄農，獲贈兩箱頂級溫室巨峰葡萄並賣出好價錢！', moneyDelta: 1100 },
+            { title: '二林葡萄酒莊盲飲大賽奪冠', icon: '🍷', desc: '精準猜中在地黑后葡萄年份，贏得酒莊限量紀念禮盒與獎金！', moneyDelta: 1300 },
+            { title: '鹿港九曲巷迷路多繞了半小時', icon: '🧭', desc: '在九曲巷防風迷宮繞了好幾圈，買了碗麵茶冰消暑解渴。', moneyDelta: -400 }
+        ];
+
+        // 6. 在地特色角色與棋子預設
+        const PLAYER_PRESETS = [
+            { token: '🥟', defaultName: '彰化肉圓俠（你）', aiName: '肉圓老饕・阿發', badgeBg: 'bg-red-600' },
+            { token: '🚂', defaultName: '扇庫鐵道迷', aiName: '扇庫鐵道迷・阿輝', badgeBg: 'bg-amber-600' },
+            { token: '🏮', defaultName: '鹿港文青客', aiName: '鹿港文青・小文', badgeBg: 'bg-teal-600' },
+            { token: '🦪', defaultName: '芳苑採蚵車', aiName: '二林花農・阿義', badgeBg: 'bg-indigo-600' }
+        ];
+
+        const UPGRADE_LEVELS = [
+            { level: 1, label: '在地小攤', icon: '🏪', rentMultiplier: 1.0 },
+            { level: 2, label: '排隊名店', icon: '🌟', rentMultiplier: 1.8 },
+            { level: 3, label: '觀光旗艦店', icon: '👑', rentMultiplier: 2.8 }
+        ];
+
+        // 7. 全域遊戲狀態
+        let state = {
+            mode: 'single',
+            totalPlayers: 3,
+            winCondition: 'rounds15',
+            maxRounds: 15,
+            players: [],
+            currentPlayerIdx: 0,
+            currentRound: 1,
+            tileOwnership: {},
+            isAnimating: false,
+            gameEnded: false
+        };
+
+        let currentGuideCategory = 'all';
+        let currentPreviewTileIndex = 0;
+
+        // 7x7 網格座標映射
+        function getGridPosition(index) {
+            if (index >= 0 && index <= 6) return { row: 1, col: index + 1 };
+            if (index >= 7 && index <= 11) return { row: index - 5, col: 7 };
+            if (index >= 12 && index <= 18) return { row: 7, col: 19 - index };
+            return { row: 25 - index, col: 1 };
+        }
+
+        // ==================== 大廳設定互動 ====================
+        function initSetup() {
+            switchLobbyTab('lobby');
+            setGameMode('single');
+            setWinCondition('rounds15');
+            renderSetupPlayers();
+            hydrateRealPhotosFromWikimediaApi();
+        }
+
+        function switchLobbyTab(tabName) {
+            const btnLobby = document.getElementById('tab-btn-lobby');
+            const btnGuide = document.getElementById('tab-btn-guide');
+            const guidePanel = document.getElementById('lobby-tab-guide');
+            const settingsPanel = document.getElementById('lobby-tab-settings');
+
+            if (tabName === 'guide') {
+                btnGuide.className = 'px-3.5 py-1.5 rounded-xl text-xs font-black bg-red-700 text-white shadow-sm transition';
+                btnLobby.className = 'px-3.5 py-1.5 rounded-xl text-xs font-black text-amber-950 hover:bg-amber-200/70 transition';
+                guidePanel.classList.remove('hidden');
+                settingsPanel.classList.add('hidden');
+            } else {
+                btnLobby.className = 'px-3.5 py-1.5 rounded-xl text-xs font-black bg-red-700 text-white shadow-sm transition';
+                btnGuide.className = 'px-3.5 py-1.5 rounded-xl text-xs font-black text-amber-950 hover:bg-amber-200/70 transition';
+                guidePanel.classList.add('hidden');
+                settingsPanel.classList.remove('hidden');
+            }
+        }
+
+        function setGameMode(mode) {
+            state.mode = mode;
+            const btnSingle = document.getElementById('setup-mode-single');
+            const btnMulti = document.getElementById('setup-mode-multi');
+            const countTitle = document.getElementById('count-label-title');
+
+            if (mode === 'single') {
+                btnSingle.className = 'p-3.5 rounded-2xl border-2 border-red-600 bg-red-50/70 text-left transition';
+                btnMulti.className = 'p-3.5 rounded-2xl border-2 border-gray-200 hover:border-amber-400 text-left transition';
+                countTitle.textContent = '總參賽人數（含你與 AI）';
+            } else {
+                btnMulti.className = 'p-3.5 rounded-2xl border-2 border-red-600 bg-red-50/70 text-left transition';
+                btnSingle.className = 'p-3.5 rounded-2xl border-2 border-gray-200 hover:border-amber-400 text-left transition';
+                countTitle.textContent = '多人同樂玩家人數';
+            }
+            renderSetupPlayers();
+        }
+
+        function changeTotalPlayers(delta) {
+            const next = state.totalPlayers + delta;
+            if (next >= 2 && next <= 4) {
+                state.totalPlayers = next;
+                document.getElementById('setup-player-count').textContent = next;
+                renderSetupPlayers();
+            }
+        }
+
+        function setWinCondition(cond) {
+            state.winCondition = cond;
+            const b15 = document.getElementById('win-cond-rounds15');
+            const bBank = document.getElementById('win-cond-bankrupt');
+            if (cond === 'rounds15') {
+                b15.className = 'p-2.5 rounded-xl border-2 border-red-600 bg-red-50/70 text-xs font-black text-red-950 transition text-left';
+                bBank.className = 'p-2.5 rounded-xl border-2 border-gray-200 hover:border-amber-400 text-xs font-bold text-gray-700 transition text-left';
+            } else {
+                bBank.className = 'p-2.5 rounded-xl border-2 border-red-600 bg-red-50/70 text-xs font-black text-red-950 transition text-left';
+                b15.className = 'p-2.5 rounded-xl border-2 border-gray-200 hover:border-amber-400 text-xs font-bold text-gray-700 transition text-left';
+            }
+        }
+
+        function renderSetupPlayers() {
+            const container = document.getElementById('setup-players-list');
+            container.innerHTML = '';
+
+            for (let i = 0; i < state.totalPlayers; i++) {
+                const preset = PLAYER_PRESETS[i];
+                const isAI = (state.mode === 'single' && i > 0);
+                const labelText = isAI ? `在地智能 AI 對手 ${i}` : (state.mode === 'single' ? '玩家本人' : `第 ${i + 1} 位玩家`);
+                const valName = isAI ? preset.aiName : preset.defaultName;
+
+                container.innerHTML += `
+                    <div class="flex items-center gap-3 p-3 rounded-2xl ${isAI ? 'bg-gray-50 border border-gray-200' : 'bg-amber-50/80 border-2 border-amber-300'}">
+                        <div class="w-11 h-11 rounded-2xl bg-white border border-amber-200 flex items-center justify-center text-2xl shadow-sm shrink-0">
+                            ${preset.token}
+                        </div>
+                        <div class="flex-grow">
+                            <div class="text-[11px] font-bold ${isAI ? 'text-gray-500' : 'text-amber-900'}">${labelText}</div>
+                            <input type="text" id="player-name-input-${i}" value="${valName}" maxlength="14"
+                                class="w-full bg-white px-3 py-1.5 rounded-xl border border-amber-200 text-sm font-black focus:outline-none focus:border-red-500 mt-0.5">
+                        </div>
+                        <span class="text-xs font-black px-2.5 py-1 rounded-lg ${isAI ? 'bg-gray-200 text-gray-700' : 'bg-red-600 text-white'}">
+                            ${isAI ? 'AI' : '真人'}
+                        </span>
+                    </div>
+                `;
+            }
+        }
+
+        // ==================== 開始遊戲與棋盤初始化 ====================
+        function startGame() {
+            getAudioContext();
+            SFX.buy();
+
+            state.players = [];
+            state.tileOwnership = {};
+            state.currentPlayerIdx = 0;
+            state.currentRound = 1;
+            state.isAnimating = false;
+            state.gameEnded = false;
+
+            for (let i = 0; i < state.totalPlayers; i++) {
+                const preset = PLAYER_PRESETS[i];
+                const isAI = (state.mode === 'single' && i > 0);
+                const inputEl = document.getElementById(`player-name-input-${i}`);
+                const name = (inputEl && inputEl.value.trim()) ? inputEl.value.trim() : (isAI ? preset.aiName : preset.defaultName);
+
+                state.players.push({
+                    id: i,
+                    name: name,
+                    token: preset.token,
+                    badgeBg: preset.badgeBg,
+                    isAI: isAI,
+                    money: 10000,
+                    position: 0,
+                    skipNextTurn: false,
+                    bankrupt: false
+                });
+            }
+
+            document.getElementById('screen-setup').classList.add('hidden');
+            document.getElementById('screen-gameover').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+            document.getElementById('header-game-controls').classList.remove('hidden');
+
+            document.getElementById('goal-reminder-text').textContent =
+                state.winCondition === 'rounds15' ? `限時 ${state.maxRounds} 回合積分賽` : `經典破產淘汰制`;
+
+            renderBoard();
+            updateAllUI();
+            document.getElementById('game-log-box').innerHTML = '';
+            addLog(`🚂 歡迎來到彰化！全體旅客從【彰化火車站】出發，每人獲得起始旅遊基金 $10,000！`, 'highlight');
+
+            prepareTurn();
+        }
+
+        function renderBoard() {
+            const board = document.getElementById('monopoly-board');
+            board.innerHTML = '';
+
+            BOARD_TILES.forEach(tile => {
+                const pos = getGridPosition(tile.index);
+                const tileEl = document.createElement('div');
+                tileEl.id = `tile-${tile.index}`;
+                tileEl.className = 'board-tile';
+                tileEl.style.gridRow = pos.row;
+                tileEl.style.gridColumn = pos.col;
+                tileEl.onclick = () => openTilePreviewModal(tile.index);
+
+                const isProperty = tile.type === 'property';
+                tileEl.innerHTML = `
+                    <div class="${tile.colorClass} text-white text-[9px] sm:text-[10px] font-black px-1 py-0.5 text-center truncate" title="${isProperty ? tile.region : tile.category}">
+                        ${isProperty ? tile.district : tile.category}
+                    </div>
+
+                    <div class="px-1 py-0.5 text-center flex-grow flex flex-col items-center justify-center">
+                        <div class="text-base sm:text-xl leading-none mb-0.5">${tile.icon}</div>
+                        <div class="text-[9px] sm:text-[11px] font-black text-gray-900 leading-tight line-clamp-2">
+                            ${tile.shortName}
+                        </div>
+                        ${isProperty ? `<div class="text-[9px] font-bold text-amber-800 mt-0.5">$${tile.price}</div>` : ''}
+                    </div>
+
+                    <div class="min-h-[18px] sm:min-h-[22px] px-1 pb-0.5 flex items-center justify-between bg-amber-50/60 border-t border-amber-100/80">
+                        <div id="tile-owner-${tile.index}" class="flex items-center"></div>
+                        <div id="tile-tokens-${tile.index}" class="flex flex-wrap justify-end gap-0.5 ml-auto"></div>
+                    </div>
+                `;
+                board.appendChild(tileEl);
+            });
+
+            // 中央 5x5 控制大廳
+            const centerEl = document.createElement('div');
+            centerEl.className = 'board-center';
+            centerEl.innerHTML = `
+                <div class="flex items-center justify-between gap-2 bg-white/90 px-3 py-2 rounded-xl border border-amber-300 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <span id="center-turn-token" class="text-2xl sm:text-3xl">🥟</span>
+                        <div>
+                            <div class="text-[10px] font-bold text-amber-800">目前行動旅客</div>
+                            <div id="center-turn-name" class="text-xs sm:text-base font-black text-red-800">彰化肉圓俠</div>
+                        </div>
+                    </div>
+                    <span id="center-turn-badge" class="text-[10px] sm:text-xs font-black bg-red-600 text-white px-2.5 py-1 rounded-lg">
+                        請擲骰子
+                    </span>
+                </div>
+
+                <div class="my-auto py-2 flex flex-col items-center justify-center text-center">
+                    <div id="dice-box" class="w-14 h-14 sm:w-20 sm:h-20 bg-white rounded-2xl border-4 border-amber-500 shadow-lg flex items-center justify-center text-3xl sm:text-5xl font-black text-red-700 select-none mb-2">
+                        🎲
+                    </div>
+                    <p id="center-status-msg" class="text-xs sm:text-sm font-bold text-amber-950 px-2 max-w-xs leading-snug">
+                        點擊下方按鈕擲骰，展開彰化美食景點之旅！
+                    </p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <button id="btn-roll-dice" onclick="handleRollDiceClick()" class="w-full py-2.5 sm:py-3.5 rounded-xl tw-header-gradient text-white font-black text-sm sm:text-base shadow-md hover:opacity-95 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <span>🎲 擲骰子前進！</span>
+                    </button>
+                    <div class="text-center text-[10px] sm:text-xs text-amber-900/80 font-medium">
+                        👆 點擊棋盤任意格子可看「高清實體攝影與 Google 地圖」
+                    </div>
+                </div>
+            `;
+            board.appendChild(centerEl);
+        }
+
+        function hasRegionMonopoly(ownerId, regionName) {
+            if (!regionName) return false;
+            const regionTiles = BOARD_TILES.filter(t => t.type === 'property' && t.region === regionName);
+            if (regionTiles.length === 0) return false;
+            return regionTiles.every(t => state.tileOwnership[t.index] && state.tileOwnership[t.index].ownerId === ownerId);
+        }
+
+        function calculateTileCurrentRent(tile) {
+            const info = state.tileOwnership[tile.index];
+            if (!info) return tile.baseRent;
+            const lvMultiplier = UPGRADE_LEVELS[info.level - 1].rentMultiplier;
+            const monopolyMultiplier = hasRegionMonopoly(info.ownerId, tile.region) ? 2 : 1;
+            return Math.round(tile.baseRent * lvMultiplier * monopolyMultiplier);
+        }
+
+        // ==================== 回合流程與移動動畫 ====================
+        function prepareTurn() {
+            if (state.gameEnded) return;
+
+            const player = state.players[state.currentPlayerIdx];
+            updateAllUI();
+
+            if (player.skipNextTurn) {
+                player.skipNextTurn = false;
+                SFX.toll();
+                addLog(`🚧 【${player.name}】本回合在鹿港老街週日交通管制區休息吃麵茶，跳過一次行動！`, 'warn');
+                showToast(`${player.token} ${player.name} 本回合交通管制暫停一次！`, 'warning');
+                setTimeout(() => nextTurn(), 1300);
+                return;
+            }
+
+            const rollBtn = document.getElementById('btn-roll-dice');
+            const statusMsg = document.getElementById('center-status-msg');
+            const badge = document.getElementById('center-turn-badge');
+
+            if (player.isAI) {
+                rollBtn.disabled = true;
+                rollBtn.className = 'w-full py-2.5 sm:py-3.5 rounded-xl bg-gray-300 text-gray-600 font-black text-sm sm:text-base cursor-not-allowed';
+                rollBtn.textContent = `🤖 ${player.name} 正在規劃路線...`;
+                badge.textContent = 'AI 回合';
+                badge.className = 'text-[10px] sm:text-xs font-black bg-gray-600 text-white px-2.5 py-1 rounded-lg';
+                statusMsg.textContent = `${player.token} ${player.name} 準備擲骰出發！`;
+
+                setTimeout(() => executeDiceRoll(), 950);
+            } else {
+                rollBtn.disabled = false;
+                rollBtn.className = 'w-full py-2.5 sm:py-3.5 rounded-xl tw-header-gradient text-white font-black text-sm sm:text-base shadow-md hover:opacity-95 active:scale-[0.98] transition cursor-pointer';
+                rollBtn.innerHTML = `<span>🎲 ${player.name} 擲骰子前進！</span>`;
+                badge.textContent = '輪到你了';
+                badge.className = 'text-[10px] sm:text-xs font-black bg-red-600 text-white px-2.5 py-1 rounded-lg animate-pulse';
+                statusMsg.textContent = `輪到 ${player.token} ${player.name}！請點擊擲骰子！`;
+            }
+        }
+
+        function handleRollDiceClick() {
+            const player = state.players[state.currentPlayerIdx];
+            if (state.isAnimating || player.isAI || state.gameEnded) return;
+            executeDiceRoll();
+        }
+
+        function executeDiceRoll() {
+            state.isAnimating = true;
+            const rollBtn = document.getElementById('btn-roll-dice');
+            rollBtn.disabled = true;
+
+            const diceBox = document.getElementById('dice-box');
+            diceBox.classList.add('dice-rolling');
+
+            const diceFaces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            let rollTicks = 0;
+            const animInterval = setInterval(() => {
+                diceBox.textContent = diceFaces[Math.floor(Math.random() * 6)];
+                SFX.diceTick();
+                rollTicks++;
+                if (rollTicks >= 8) {
+                    clearInterval(animInterval);
+                    diceBox.classList.remove('dice-rolling');
+
+                    const steps = Math.floor(Math.random() * 6) + 1;
+                    diceBox.textContent = diceFaces[steps - 1];
+
+                    const player = state.players[state.currentPlayerIdx];
+                    document.getElementById('center-status-msg').textContent =
+                        `${player.token} ${player.name} 擲出了 ${steps} 點！前進 ${steps} 步...`;
+                    addLog(`🎲 【${player.name}】擲出 ${steps} 點，沿著彰化環縣路線前進！`);
+
+                    movePlayerStepByStep(player, steps);
+                }
+            }, 65);
+        }
+
+        function movePlayerStepByStep(player, remainingSteps) {
+            if (remainingSteps <= 0) {
+                state.isAnimating = false;
+                highlightLandedTile(player.position);
+                resolveLandedTile(player, BOARD_TILES[player.position]);
+                return;
+            }
+
+            player.position = (player.position + 1) % BOARD_TILES.length;
+            SFX.step();
+
+            if (player.position === 0) {
+                player.money += 2000;
+                SFX.buy();
+                addLog(`🚉 【${player.name}】環縣一圈經過【彰化火車站】，領取觀光補助金 +$2,000！`, 'good');
+                showToast(`${player.token} ${player.name} 經過彰化火車站，獲得 +$2,000 觀光補助金！`, 'success');
+            }
+
+            renderTokensOnBoard();
+            updatePlayersSidebar();
+
+            setTimeout(() => {
+                movePlayerStepByStep(player, remainingSteps - 1);
+            }, 230);
+        }
+
+        function highlightLandedTile(tileIndex) {
+            document.querySelectorAll('.board-tile').forEach(el => el.classList.remove('active-landed'));
+            const target = document.getElementById(`tile-${tileIndex}`);
+            if (target) target.classList.add('active-landed');
+        }
+
+        // ==================== 踩點事件結算 ====================
+        function resolveLandedTile(player, tile) {
+            if (tile.type === 'start') {
+                player.money += 500;
+                SFX.buy();
+                addLog(`🎉 【${player.name}】正好停在【彰化火車站】，站長加碼贈送紀念車票禮金 +$500！`, 'good');
+                updateAllUI();
+                if (player.isAI) {
+                    setTimeout(() => nextTurn(), 1100);
+                } else {
+                    openEventDecisionModal(tile, '正好抵達彰化火車站！獲得站長加碼禮金 +$500。', [
+                        { label: '太棒了！繼續行程', primary: true, action: () => { closeActionModal(); nextTurn(); } }
+                    ]);
+                }
+                return;
+            }
+
+            if (tile.type === 'rest') {
+                player.money += 500;
+                SFX.event();
+                addLog(`🧘 【${player.name}】登上【八卦山大佛】俯瞰彰化美景，獲得觀光打卡回饋 +$500！`, 'good');
+                updateAllUI();
+                if (player.isAI) {
+                    setTimeout(() => nextTurn(), 1100);
+                } else {
+                    openEventDecisionModal(tile, '在八卦山大佛前散步賞景，心情舒暢！獲得觀光打卡獎勵 +$500。', [
+                        { label: '收下獎勵，結束回合', primary: true, action: () => { closeActionModal(); nextTurn(); } }
+                    ]);
+                }
+                return;
+            }
+
+            if (tile.type === 'blessing') {
+                player.money += 1000;
+                SFX.upgrade();
+                addLog(`🙏 【${player.name}】參拜【鹿港天后宮】，媽祖庇佑賜福發財金 +$1,000！`, 'good');
+                updateAllUI();
+                if (player.isAI) {
+                    setTimeout(() => nextTurn(), 1100);
+                } else {
+                    openEventDecisionModal(tile, '虔誠參拜國定古蹟鹿港天后宮，獲得媽祖平安發財金 +$1,000！', [
+                        { label: '感謝媽祖庇佑！', primary: true, action: () => { closeActionModal(); nextTurn(); } }
+                    ]);
+                }
+                return;
+            }
+
+            if (tile.type === 'traffic') {
+                SFX.toll();
+                if (player.isAI) {
+                    if (player.money >= 1500) {
+                        player.money -= 500;
+                        addLog(`🚌 【${player.name}】遇到鹿港老街週日交管，花費 $500 改搭電動接駁車順利通行！`);
+                    } else {
+                        player.skipNextTurn = true;
+                        addLog(`🚧 【${player.name}】遇到鹿港老街週日交管，決定在原地休息一回合！`, 'warn');
+                    }
+                    updateAllUI();
+                    setTimeout(() => nextTurn(), 1100);
+                } else {
+                    const canPay = player.money >= 500;
+                    const buttons = [];
+                    if (canPay) {
+                        buttons.push({
+                            label: '🚌 付 $500 搭電動接駁車（下回合正常行動）',
+                            primary: true,
+                            action: () => {
+                                player.money -= 500;
+                                addLog(`🚌 【${player.name}】支付 $500 搭乘觀光接駁車，輕鬆避開鹿港塞車！`);
+                                updateAllUI();
+                                closeActionModal();
+                                nextTurn();
+                            }
+                        });
+                    }
+                    buttons.push({
+                        label: '🍵 原地喝麵茶休息（下回合暫停一次）',
+                        primary: !canPay,
+                        action: () => {
+                            player.skipNextTurn = true;
+                            addLog(`🚧 【${player.name}】選擇在鹿港老街喝麵茶休息，下回合暫停一次。`, 'warn');
+                            updateAllUI();
+                            closeActionModal();
+                            nextTurn();
+                        }
+                    });
+                    openEventDecisionModal(tile, '週日遊客爆滿實施交通管制！請選擇你的應對方式：', buttons);
+                }
+                return;
+            }
+
+            if (tile.type === 'chance' || tile.type === 'fate') {
+                const deck = tile.type === 'chance' ? CHANCE_EVENTS : FATE_EVENTS;
+                const card = deck[Math.floor(Math.random() * deck.length)];
+                player.money = Math.max(0, player.money + card.moneyDelta);
+                card.moneyDelta >= 0 ? SFX.event() : SFX.toll();
+
+                const deltaText = card.moneyDelta >= 0 ? `+$${card.moneyDelta}` : `-$${Math.abs(card.moneyDelta)}`;
+                addLog(`${card.icon} 【${player.name}】抽中《${card.title}》：${card.desc}（${deltaText}）`, card.moneyDelta >= 0 ? 'good' : 'warn');
+                updateAllUI();
+
+                if (player.isAI) {
+                    setTimeout(() => nextTurn(), 1200);
+                } else {
+                    const eventTile = {
+                        ...tile,
+                        icon: card.icon,
+                        name: card.title,
+                        intro: card.desc,
+                        highlight: `旅遊資金變動：${deltaText}`
+                    };
+                    openEventDecisionModal(eventTile, `資金變動：${deltaText}（目前現金 $${player.money.toLocaleString()}）`, [
+                        { label: '確認並繼續旅程', primary: true, action: () => { closeActionModal(); nextTurn(); } }
+                    ]);
+                }
+                return;
+            }
+
+            if (tile.type === 'property') {
+                const ownership = state.tileOwnership[tile.index];
+
+                if (!ownership) {
+                    const canAfford = player.money >= tile.price;
+
+                    if (player.isAI) {
+                        if (player.money >= tile.price + 1100) {
+                            player.money -= tile.price;
+                            state.tileOwnership[tile.index] = { ownerId: player.id, level: 1 };
+                            SFX.buy();
+                            const monoBonus = hasRegionMonopoly(player.id, tile.region) ? '【達成區域連鎖壟斷！】' : '';
+                            addLog(`🏪 【${player.name}】投資了【${tile.name}】（-$${tile.price}）！${monoBonus}`, 'good');
+                        } else {
+                            addLog(`👀 【${player.name}】造訪了【${tile.name}】，拍照打卡後繼續前進。`);
+                        }
+                        updateAllUI();
+                        setTimeout(() => nextTurn(), 1100);
+                    } else {
+                        const buttons = [];
+                        if (canAfford) {
+                            buttons.push({
+                                label: `💰 投資經營（-$${tile.price}）`,
+                                primary: true,
+                                action: () => {
+                                    player.money -= tile.price;
+                                    state.tileOwnership[tile.index] = { ownerId: player.id, level: 1 };
+                                    SFX.buy();
+                                    const isMono = hasRegionMonopoly(player.id, tile.region);
+                                    addLog(`🏪 【${player.name}】正式投資【${tile.name}】（-$${tile.price}）！${isMono ? '🎉 達成區域連鎖壟斷，全區收益翻倍！' : ''}`, 'good');
+                                    showToast(isMono ? `🎉 達成【${tile.region}】連鎖壟斷！收益翻倍！` : `恭喜成為【${tile.shortName}】的經營者！`, 'success');
+                                    updateAllUI();
+                                    closeActionModal();
+                                    nextTurn();
+                                }
+                            });
+                        }
+                        buttons.push({
+                            label: canAfford ? '純粹觀光不投資' : '現金不足，純粹觀光',
+                            primary: !canAfford,
+                            action: () => {
+                                addLog(`📸 【${player.name}】在【${tile.name}】品嚐美食拍照打卡後繼續前進。`);
+                                closeActionModal();
+                                nextTurn();
+                            }
+                        });
+
+                        openEventDecisionModal(
+                            tile,
+                            `目前尚無經營者！投資金額：$${tile.price.toLocaleString()}（基礎觀光收益 $${tile.baseRent}/次，集滿「${tile.region}」收益翻倍）`,
+                            buttons
+                        );
+                    }
+                    return;
+                }
+
+                if (ownership.ownerId === player.id) {
+                    const upgradeCost = Math.round(tile.price * 0.6);
+                    const isMaxLevel = ownership.level >= 3;
+
+                    if (player.isAI) {
+                        if (!isMaxLevel && player.money >= upgradeCost + 1400) {
+                            player.money -= upgradeCost;
+                            ownership.level += 1;
+                            SFX.upgrade();
+                            const lvInfo = UPGRADE_LEVELS[ownership.level - 1];
+                            addLog(`🌟 【${player.name}】擴建【${tile.name}】，升級為「${lvInfo.label}」！`, 'good');
+                        } else {
+                            addLog(`🏠 【${player.name}】回到自家經營的【${tile.name}】巡視店務。`);
+                        }
+                        updateAllUI();
+                        setTimeout(() => nextTurn(), 1100);
+                    } else {
+                        if (isMaxLevel) {
+                            openEventDecisionModal(
+                                tile,
+                                `👑 這裡已經是最高等級的「觀光旗艦店」了！每次旅客造訪可收取 $${calculateTileCurrentRent(tile)}。`,
+                                [{ label: '巡視完畢，繼續前進', primary: true, action: () => { closeActionModal(); nextTurn(); } }]
+                            );
+                        } else {
+                            const nextLv = UPGRADE_LEVELS[ownership.level];
+                            const canUpgrade = player.money >= upgradeCost;
+                            const monoMult = hasRegionMonopoly(player.id, tile.region) ? 2 : 1;
+                            const nextRent = Math.round(tile.baseRent * nextLv.rentMultiplier * monoMult);
+                            const buttons = [];
+                            if (canUpgrade) {
+                                buttons.push({
+                                    label: `⬆️ 升級為「${nextLv.label}」（-$${upgradeCost}）`,
+                                    primary: true,
+                                    action: () => {
+                                        player.money -= upgradeCost;
+                                        ownership.level += 1;
+                                        SFX.upgrade();
+                                        addLog(`🌟 【${player.name}】將【${tile.name}】升級為「${nextLv.label}」（-$${upgradeCost}）！`, 'good');
+                                        showToast(`升級成功！晉升為「${nextLv.label}」！`, 'success');
+                                        updateAllUI();
+                                        closeActionModal();
+                                        nextTurn();
+                                    }
+                                });
+                            }
+                            buttons.push({
+                                label: '暫不擴建',
+                                primary: !canUpgrade,
+                                action: () => { closeActionModal(); nextTurn(); }
+                            });
+
+                            openEventDecisionModal(
+                                tile,
+                                `這是你經營的產業（目前：${UPGRADE_LEVELS[ownership.level - 1].label}）。花費 $${upgradeCost} 可升級為「${nextLv.label}」，觀光收益提升至 $${nextRent}！`,
+                                buttons
+                            );
+                        }
+                    }
+                    return;
+                }
+
+                const owner = state.players[ownership.ownerId];
+                const lvInfo = UPGRADE_LEVELS[ownership.level - 1];
+                const isMono = hasRegionMonopoly(owner.id, tile.region);
+                const toll = calculateTileCurrentRent(tile);
+
+                const actualPaid = Math.min(player.money, toll);
+                player.money -= actualPaid;
+                owner.money += actualPaid;
+                SFX.toll();
+
+                addLog(`💸 【${player.name}】造訪【${owner.name}】經營的【${tile.name}】（${lvInfo.label}${isMono ? '・連鎖翻倍' : ''}），消費 $${actualPaid}！`, 'warn');
+                updateAllUI();
+
+                if (player.isAI) {
+                    setTimeout(() => nextTurn(), 1100);
+                } else {
+                    openEventDecisionModal(
+                        tile,
+                        `這裡由 ${owner.token} ${owner.name} 經營（${lvInfo.label}${isMono ? ' • 區域連鎖收益×2' : ''}）。你在此享受美食與導覽，支付了 $${actualPaid} 觀光消費！`,
+                        [{ label: `支付 $${actualPaid} 並繼續前進`, primary: true, action: () => { closeActionModal(); nextTurn(); } }]
+                    );
+                }
+            }
+        }
+
+        // ==================== 換下一位玩家與勝負判定 ====================
+        function nextTurn() {
+            if (checkGameOver()) return;
+
+            let attempts = 0;
+            do {
+                state.currentPlayerIdx = (state.currentPlayerIdx + 1) % state.players.length;
+                if (state.currentPlayerIdx === 0) {
+                    state.currentRound++;
+                }
+                attempts++;
+            } while (state.players[state.currentPlayerIdx].bankrupt && attempts <= state.players.length);
+
+            if (checkGameOver()) return;
+            prepareTurn();
+        }
+
+        function calculatePlayerNetWorth(player) {
+            let propertyValue = 0;
+            Object.entries(state.tileOwnership).forEach(([tileIdx, info]) => {
+                if (info.ownerId === player.id) {
+                    const tile = BOARD_TILES[tileIdx];
+                    propertyValue += tile.price + (info.level - 1) * Math.round(tile.price * 0.6);
+                }
+            });
+            return player.money + propertyValue;
+        }
+
+        function checkGameOver() {
+            state.players.forEach(p => {
+                if (p.money <= 0 && !p.bankrupt) {
+                    p.bankrupt = true;
+                    addLog(`😢 【${p.name}】旅遊經費耗盡，提前結束環縣行程！`, 'warn');
+                }
+            });
+
+            const activePlayers = state.players.filter(p => !p.bankrupt);
+            if (activePlayers.length <= 1) {
+                triggerGameOver();
+                return true;
+            }
+
+            if (state.winCondition === 'rounds15' && state.currentRound > state.maxRounds) {
+                triggerGameOver();
+                return true;
+            }
+
+            return false;
+        }
+
+        function triggerGameOver() {
+            state.gameEnded = true;
+            SFX.victory();
+
+            const ranked = state.players.map(p => ({
+                ...p,
+                netWorth: calculatePlayerNetWorth(p),
+                properties: Object.entries(state.tileOwnership)
+                    .filter(([, info]) => info.ownerId === p.id)
+                    .map(([idx, info]) => ({
+                        tile: BOARD_TILES[idx],
+                        level: info.level
+                    }))
+            })).sort((a, b) => b.netWorth - a.netWorth);
+
+            const champion = ranked[0];
+
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('header-game-controls').classList.add('hidden');
+            document.getElementById('screen-gameover').classList.remove('hidden');
+
+            document.getElementById('winner-token').textContent = champion.token;
+            document.getElementById('winner-name').textContent = champion.name;
+            document.getElementById('winner-wealth').textContent = `$${champion.netWorth.toLocaleString()}`;
+
+            const tagsEl = document.getElementById('winner-properties-tags');
+            if (champion.properties.length > 0) {
+                tagsEl.innerHTML = champion.properties.map(item =>
+                    `<span class="bg-white border border-amber-300 text-amber-950 text-xs font-bold px-3 py-1 rounded-full shadow-xs">
+                        ${item.tile.icon} ${item.tile.shortName} (${UPGRADE_LEVELS[item.level - 1].label})
+                    </span>`
+                ).join('');
+            } else {
+                tagsEl.innerHTML = `<span class="text-xs text-gray-500">以穩健現金流榮登榜首！</span>`;
+            }
+
+            const standingsEl = document.getElementById('final-standings-list');
+            standingsEl.innerHTML = ranked.map((p, idx) => {
+                const medals = ['🥇 彰化最佳觀光大亨', '🥈 深度美食旅遊家', '🥉 在地文化探索者', '🎖️ 環縣紀念旅客'];
+                return `
+                    <div class="flex items-center justify-between p-4 rounded-2xl border-2 ${idx === 0 ? 'border-amber-400 bg-amber-50' : 'border-gray-200 bg-white'}">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">${p.token}</span>
+                            <div>
+                                <div class="font-black text-gray-900">${p.name}</div>
+                                <div class="text-xs font-bold ${idx === 0 ? 'text-amber-700' : 'text-gray-500'}">
+                                    ${medals[idx] || '環縣旅客'} • 持有 ${p.properties.length} 處名店景點
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xl font-black ${idx === 0 ? 'text-red-700' : 'text-gray-800'}">$${p.netWorth.toLocaleString()}</div>
+                            <div class="text-[11px] text-gray-500">現金 $${p.money.toLocaleString()}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== UI 更新與棋盤渲染輔助 ====================
+        function updateAllUI() {
+            const currentP = state.players[state.currentPlayerIdx];
+            document.getElementById('header-round-badge').textContent =
+                state.winCondition === 'rounds15' ? `第 ${Math.min(state.currentRound, state.maxRounds)} / ${state.maxRounds} 回合` : `第 ${state.currentRound} 回合`;
+
+            if (currentP) {
+                document.getElementById('center-turn-token').textContent = currentP.token;
+                document.getElementById('center-turn-name').textContent = currentP.name;
+            }
+
+            renderTokensOnBoard();
+            renderOwnershipOnBoard();
+            updatePlayersSidebar();
+        }
+
+        function renderTokensOnBoard() {
+            BOARD_TILES.forEach(t => {
+                const box = document.getElementById(`tile-tokens-${t.index}`);
+                if (box) box.innerHTML = '';
+            });
+
+            state.players.forEach(p => {
+                if (p.bankrupt) return;
+                const box = document.getElementById(`tile-tokens-${p.position}`);
+                if (box) {
+                    const span = document.createElement('span');
+                    span.className = 'text-xs sm:text-base leading-none drop-shadow token-hop';
+                    span.title = p.name;
+                    span.textContent = p.token;
+                    box.appendChild(span);
+                }
+            });
+        }
+
+        function renderOwnershipOnBoard() {
+            BOARD_TILES.forEach(t => {
+                const ownerBox = document.getElementById(`tile-owner-${t.index}`);
+                if (!ownerBox) return;
+                const info = state.tileOwnership[t.index];
+                if (!info) {
+                    ownerBox.innerHTML = '';
+                } else {
+                    const owner = state.players[info.ownerId];
+                    const stars = '★'.repeat(info.level);
+                    const isMono = hasRegionMonopoly(owner.id, t.region);
+                    ownerBox.innerHTML = `
+                        <span class="${owner.badgeBg} text-white text-[8px] sm:text-[9px] font-black px-1 rounded leading-tight" title="${owner.name} (${UPGRADE_LEVELS[info.level - 1].label}${isMono ? '・連鎖×2' : ''})">
+                            ${stars}${isMono ? '×2' : ''}
+                        </span>
+                    `;
+                }
+            });
+        }
+
+        function updatePlayersSidebar() {
+            const list = document.getElementById('players-status-list');
+            list.innerHTML = state.players.map((p, idx) => {
+                const isCurrent = (idx === state.currentPlayerIdx && !state.gameEnded);
+                const netWorth = calculatePlayerNetWorth(p);
+                const ownedCount = Object.values(state.tileOwnership).filter(o => o.ownerId === p.id).length;
+
+                return `
+                    <div class="p-3 rounded-2xl border-2 transition ${isCurrent ? 'border-red-500 bg-red-50/60 shadow-sm' : 'border-gray-100 bg-gray-50/70'} ${p.bankrupt ? 'opacity-50' : ''}">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">${p.token}</span>
+                                <div>
+                                    <div class="font-black text-xs sm:text-sm text-gray-900 flex items-center gap-1.5">
+                                        <span>${p.name}</span>
+                                        ${isCurrent ? '<span class="text-[10px] bg-red-600 text-white px-1.5 py-0.2 rounded">行動中</span>' : ''}
+                                    </div>
+                                    <div class="text-[10px] text-gray-500">
+                                        位置：${BOARD_TILES[p.position].shortName} • 持有 ${ownedCount} 處
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs sm:text-sm font-black text-emerald-700">$${p.money.toLocaleString()}</div>
+                                <div class="text-[10px] font-bold text-amber-800">總資產 $${netWorth.toLocaleString()}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addLog(text, type = 'normal') {
+            const box = document.getElementById('game-log-box');
+            const item = document.createElement('div');
+            const styles = {
+                normal: 'text-gray-700 bg-white border-gray-100',
+                good: 'text-emerald-900 bg-emerald-50 border-emerald-200 font-medium',
+                warn: 'text-red-900 bg-red-50 border-red-200 font-medium',
+                highlight: 'text-amber-950 bg-amber-100 border-amber-300 font-bold'
+            };
+            item.className = `p-2 rounded-xl border ${styles[type] || styles.normal} leading-relaxed animate-pop`;
+            item.textContent = text;
+            box.prepend(item);
+        }
+
+        // ==================== 彈窗控制：踩點與地點詳情 (實體攝影版) ====================
+        function openEventDecisionModal(tile, statusText, buttons) {
+            currentPreviewTileIndex = tile.index;
+            const modal = document.getElementById('action-modal');
+            document.getElementById('action-modal-banner').className = `p-4 sm:p-5 text-white ${tile.colorClass} flex items-center justify-between shrink-0`;
+            document.getElementById('action-modal-icon').textContent = tile.icon;
+            document.getElementById('action-modal-district').textContent = tile.district;
+            document.getElementById('action-modal-category').textContent = tile.category;
+
+            const regionEl = document.getElementById('action-modal-region-tag');
+            if (tile.region) {
+                regionEl.textContent = tile.region;
+                regionEl.classList.remove('hidden');
+            } else {
+                regionEl.classList.add('hidden');
+            }
+
+            document.getElementById('action-modal-title').textContent = tile.name;
+
+            // 載入高解析度實體攝影照片 (960px)
+            const photoEl = document.getElementById('action-modal-photo');
+            photoEl.dataset.retryCount = '0';
+            photoEl.onerror = function() { handleRealPhotoError(this, currentPreviewTileIndex, false); };
+            photoEl.src = tile.photoUrl;
+            photoEl.alt = `${tile.district} ${tile.name} 實體攝影照片`;
+            document.getElementById('action-modal-photo-caption').textContent = tile.photoCaption || `📸 ${tile.district}・${tile.name} 實體實景照片`;
+
+            // 安全綁定 Google 地圖與實景照片連結
+            const mapLinkEl = document.getElementById('action-modal-map-link');
+            mapLinkEl.href = tile.mapUrl;
+            mapLinkEl.onclick = (e) => openExternalLink(e, tile.mapUrl);
+
+            const streetLinkEl = document.getElementById('action-modal-street-link');
+            streetLinkEl.href = tile.streetPhotoUrl;
+            streetLinkEl.onclick = (e) => openExternalLink(e, tile.streetPhotoUrl);
+
+            document.getElementById('action-modal-intro').textContent = tile.intro;
+            document.getElementById('action-modal-highlight').textContent = `✨ ${tile.highlight}`;
+            document.getElementById('action-modal-status-box').innerHTML = `<div class="font-bold text-gray-800 leading-relaxed">${statusText}</div>`;
+
+            const btnContainer = document.getElementById('action-modal-buttons');
+            btnContainer.innerHTML = '';
+            buttons.forEach(b => {
+                const btn = document.createElement('button');
+                btn.className = b.primary
+                    ? 'px-5 py-2.5 rounded-xl tw-header-gradient text-white font-black text-xs sm:text-sm shadow hover:opacity-95 transition'
+                    : 'px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs sm:text-sm transition';
+                btn.textContent = b.label;
+                btn.onclick = b.action;
+                btnContainer.appendChild(btn);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openTilePreviewModal(tileIndex) {
+            const tile = BOARD_TILES[tileIndex];
+            let statusHtml = '';
+
+            if (tile.type === 'property') {
+                const info = state.tileOwnership[tile.index];
+                if (!info) {
+                    statusHtml = `🏷️ <strong>尚未投資</strong> • 投資價格：<span class="text-amber-800 font-black">$${tile.price}</span> • 基礎觀光收益：$${tile.baseRent}（集滿「${tile.region}」收益翻倍）`;
+                } else {
+                    const owner = state.players[info.ownerId];
+                    const lv = UPGRADE_LEVELS[info.level - 1];
+                    const isMono = hasRegionMonopoly(owner.id, tile.region);
+                    const currentRent = calculateTileCurrentRent(tile);
+                    statusHtml = `👑 經營者：<strong>${owner.token} ${owner.name}</strong>（${lv.label}${isMono ? '・連鎖×2' : ''}）• 目前觀光消費：<strong>$${currentRent}</strong>`;
+                }
+            } else {
+                statusHtml = `📍 特殊功能站點：<strong>${tile.category}</strong>`;
+            }
+
+            openEventDecisionModal(tile, statusHtml, [
+                { label: '關閉導覽視窗', primary: true, action: closeActionModal }
+            ]);
+        }
+
+        function closeActionModal() {
+            const modal = document.getElementById('action-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== 大圖 Lightbox 檢視器 (1280px 高解析實體照片) ====================
+        function openLightboxByIndex(tileIndex) {
+            currentPreviewTileIndex = tileIndex;
+            const tile = BOARD_TILES[tileIndex];
+            if (!tile) return;
+
+            document.getElementById('lightbox-icon').textContent = tile.icon;
+            document.getElementById('lightbox-district').textContent = tile.district;
+            document.getElementById('lightbox-title').textContent = tile.name;
+
+            const lbImg = document.getElementById('lightbox-img');
+            lbImg.dataset.retryCount = '0';
+            lbImg.onerror = function() { handleRealPhotoError(this, currentPreviewTileIndex, true); };
+            lbImg.src = tile.largePhotoUrl || tile.photoUrl;
+            lbImg.alt = `${tile.district} ${tile.name} 1280px 高解析實體攝影照片`;
+
+            document.getElementById('lightbox-caption').textContent = tile.photoCaption;
+            document.getElementById('lightbox-source').textContent = `📷 ${tile.photoSourceLabel || '圖片來源：Wikimedia Commons 實景攝影圖庫'}`;
+            document.getElementById('lightbox-highlight').textContent = `✨ ${tile.highlight}`;
+
+            // 安全綁定 Google 地圖與實景照片連結
+            const lbMapLink = document.getElementById('lightbox-map-link');
+            lbMapLink.href = tile.mapUrl;
+            lbMapLink.onclick = (e) => openExternalLink(e, tile.mapUrl);
+
+            const lbStreetLink = document.getElementById('lightbox-street-link');
+            lbStreetLink.href = tile.streetPhotoUrl;
+            lbStreetLink.onclick = (e) => openExternalLink(e, tile.streetPhotoUrl);
+
+            const lb = document.getElementById('lightbox-modal');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox-modal');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        }
+
+        // ==================== 彰化導覽手冊 Modal（全部 24 站點高清實體照片 + 專屬圖說 + Google 地圖直連） ====================
+        function openGuidebookModal() {
+            document.getElementById('gb-search-input').value = '';
+            filterGuidebook('all');
+            const modal = document.getElementById('guidebook-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGuidebookModal() {
+            const modal = document.getElementById('guidebook-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function filterGuidebook(category) {
+            currentGuideCategory = category;
+            const keyword = (document.getElementById('gb-search-input').value || '').trim().toLowerCase();
+
+            const btnAll = document.getElementById('gb-filter-all');
+            const btnFood = document.getElementById('gb-filter-food');
+            const btnSpot = document.getElementById('gb-filter-spot');
+            const btnSpecial = document.getElementById('gb-filter-special');
+
+            const activeCls = 'px-3 py-1.5 rounded-full text-xs font-black bg-amber-600 text-white transition';
+            const inactiveCls = 'px-3 py-1.5 rounded-full text-xs font-bold bg-white text-gray-700 border border-amber-200 hover:bg-amber-100 transition';
+
+            btnAll.className = category === 'all' ? activeCls : inactiveCls;
+            btnFood.className = category === '必吃美食' ? activeCls : inactiveCls;
+            btnSpot.className = category === '必訪景點' ? activeCls : inactiveCls;
+            btnSpecial.className = category === '特色地標' ? activeCls : inactiveCls;
+
+            const filtered = BOARD_TILES.filter(t => {
+                const matchCat = (category === 'all' || t.category === category);
+                const matchKey = !keyword ||
+                    t.name.toLowerCase().includes(keyword) ||
+                    t.district.toLowerCase().includes(keyword) ||
+                    t.intro.toLowerCase().includes(keyword) ||
+                    t.highlight.toLowerCase().includes(keyword);
+                return matchCat && matchKey;
+            });
+
+            const grid = document.getElementById('guidebook-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500 text-sm font-bold">找不到符合「${keyword}」的彰化景點或美食，請試試其他關鍵字！</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl overflow-hidden border-2 border-amber-200 shadow-sm flex flex-col justify-between group hover:border-amber-500 transition">
+                    <div>
+                        <!-- 高解析度實體攝影照片（保持畫面乾淨完整，點擊放大檢視 1280px 超大原圖） -->
+                        <div onclick="openLightboxByIndex(${item.index})" title="點擊放大檢視實體高畫質照片"
+                             class="relative h-52 w-full bg-stone-800 overflow-hidden cursor-zoom-in select-none">
+                            <img src="${item.photoUrl}"
+                                 alt="${item.district} ${item.name} 實體攝影照片"
+                                 loading="lazy"
+                                 referrerpolicy="no-referrer"
+                                 onerror="handleRealPhotoError(this, ${item.index}, false)"
+                                 class="real-photo w-full h-full transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                                <span class="text-[10px] font-black bg-red-600 text-white px-2.5 py-0.5 rounded-full shadow">${item.district}</span>
+                                <span class="text-[10px] font-black bg-amber-300 text-amber-950 px-2.5 py-0.5 rounded-full shadow">${item.category}</span>
+                            </div>
+                            <button type="button" onclick="event.stopPropagation(); openLightboxByIndex(${item.index})"
+                                    class="absolute top-2.5 right-2.5 bg-black/70 hover:bg-black/90 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow flex items-center gap-1 transition">
+                                <span>🔍</span>
+                                <span>放大檢視</span>
+                            </button>
+                        </div>
+
+                        <!-- 照片正下方的獨立「圖說與簡單介紹」區塊（完整顯示不截斷） -->
+                        <div class="bg-amber-50 border-b border-amber-200 px-4 py-2.5 space-y-1">
+                            <div class="text-[11px] font-black text-amber-950 leading-snug">
+                                ${item.photoCaption || `📸 ${item.district}・${item.name} 實體實景照片`}
+                            </div>
+                            <p class="text-[11px] text-amber-900/90 leading-relaxed">
+                                ${item.intro}
+                            </p>
+                        </div>
+
+                        <!-- 卡片標題與亮點 -->
+                        <div class="p-4 pb-3">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="text-xl shrink-0">${item.icon}</span>
+                                    <h4 class="font-black text-gray-900 text-sm sm:text-base leading-snug truncate">${item.name}</h4>
+                                </div>
+                                ${item.type === 'property' ? `<span class="text-[11px] font-black text-amber-900 bg-amber-100 px-2 py-0.5 rounded shrink-0">$${item.price}</span>` : ''}
+                            </div>
+
+                            <div class="bg-amber-50/90 border border-amber-200/80 rounded-xl p-2.5 text-[11px] font-bold text-red-800 leading-snug">
+                                ✨ ${item.highlight}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 卡片底部：醒目的 Google 地圖與實景照片連結按鈕 -->
+                    <div class="px-4 pb-4 pt-2 border-t border-gray-100 flex flex-wrap gap-2">
+                        <a href="${item.mapUrl}" target="_blank" rel="noopener noreferrer"
+                           onclick="return openExternalLink(event, '${item.mapUrl}')"
+                           class="flex-1 inline-flex items-center justify-center gap-1 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs px-3 py-2 rounded-xl shadow-xs transition">
+                            <span>📍</span>
+                            <span>開啟 Google 地圖</span>
+                            <span class="text-[10px]">↗</span>
+                        </a>
+                        <a href="${item.streetPhotoUrl}" target="_blank" rel="noopener noreferrer"
+                           onclick="return openExternalLink(event, '${item.streetPhotoUrl}')"
+                           class="inline-flex items-center justify-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-950 font-black text-xs px-3 py-2 rounded-xl transition"
+                           title="在 Google 搜尋該地點更多實景照片">
+                            <span>📷</span>
+                            <span>Google 找實景照</span>
+                            <span class="text-[10px]">↗</span>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 通用確認框 & Toast ====================
+        function confirmReturnLobby() {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-yes-btn').onclick = () => {
+                closeConfirmModal();
+                resetToLobby();
+            };
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function resetToLobby() {
+            state.gameEnded = true;
+            closeActionModal();
+            closeLightbox();
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-gameover').classList.add('hidden');
+            document.getElementById('header-game-controls').classList.add('hidden');
+            document.getElementById('screen-setup').classList.remove('hidden');
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const bgMap = {
+                info: 'bg-gray-900 text-white',
+                success: 'bg-emerald-700 text-white',
+                warning: 'bg-amber-600 text-white'
+            };
+            el.className = `${bgMap[type]} px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-bold animate-pop text-center`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => el.remove(), 300);
+            }, 2500);
+        }
+
+        // 啟動大廳並自動同步 Wikimedia Commons 高畫質實體攝影圖庫
+        window.onload = initSetup;
+    </script>
+</body>
+</html>
